@@ -1,71 +1,106 @@
 ---
 name: f-harness-360
-description: "Ejecuta la auditoria integral y el pipeline completo del arnes en una llamada para emitir artefactos y veredicto. Activa en corridas de punta a punta o diagnostico global sin descomponer proyectos. No usar para ajustar modos o telemetria puntual de f-harness."
-version: 1.0.0
+description: "Ejecuta la auditoria integral y certificacion holistica de la cadena agentica. Usar en validaciones punta a punta. NO usar para conmutacion puntual de modos (f-harness) ni desarrollo web (f-orquestador-floydia)."
+version: 2.1.0
 author: HermesHP15
 metadata:
   hermes:
-    tags: [harness, routing, audit, swarm, orchestration, evidence]
-    related_skills: [f-harness, api-engine-availability-audit, f-evidence-engine]
+    tags: [harness, routing, audit, swarm, orchestration, evidence, v30]
+    related_skills: [f-harness, api-engine-availability-audit, f-evidence-engine, f-dialogo-externo, f-enjambre-externo]
 ---
 
-# f-harness-360 — una llamada, ciclo completo
+# f-harness-360 — Auditoría Integral de Punta a Punta (Protocolo v30)
 
-Este skill existe para que **no haya que recordar el runbook**: se invoca, corre el pipeline completo,
-deja artefactos y devuelve un veredicto. El detalle de cada etapa vive en `f-harness` (runbook de 11
-pasos) y la doctrina de decisión en `api-engine-availability-audit`; aquí solo está el disparador y el
-contrato.
+Este skill ejecuta la validación holística de toda la cadena agéntica de FloydIA: catálogos de modelos, modos de orquestación, proyección de MCPs, contratos de bucle, centinelas de producción y sincronización multi-agente.
 
-## La llamada
+---
+
+## 1. La Invocación Canónica
+
+El ejecutor real del pipeline es `SCRIPTS/harness_full_audit.py` regido por el SSOT declarativo `SCRIPTS/harness_spec.py`:
 
 ```bash
-cd <PROYECTO>
+cd /home/tec/Dropbox/ANTIGRAVITY_PROJECTS
 
-python3 SCRIPTS/harness_full_audit.py --run                # ciclo completo (~10 min, incluye banco ciego)
-python3 SCRIPTS/harness_full_audit.py --run --fast          # sin banco ni recall (~25 s)
-python3 SCRIPTS/harness_full_audit.py --run --apply         # escribe SSOT (EXIGE token humano)
-python3 SCRIPTS/harness_full_audit.py --run --no-external    # sin consulta a IA externa
+# Autotest de contrato y paridad binaria (< 2 s):
+python3 SCRIPTS/tests/test_harness_contract.py
+
+# Auditoría rápida estructural y SSOT (~25-45 s) — RECOMENDADA PARA SESIONES OPERATIVAS:
+python3 SCRIPTS/harness_full_audit.py --run --fast --no-external
+
+# Ciclo completo de certificación (~10 min, incluye banco ciego de 8 tareas y recall de vault):
+python3 SCRIPTS/harness_full_audit.py --run
+
+# Escritura / aplicación de catálogo (EXIGE confirmación humana R3 explícita):
+python3 SCRIPTS/harness_full_audit.py --run --apply
 ```
 
-Sin `--run` el script imprime la ayuda y no toca nada. Sin `--apply` **no escribe** ningún SSOT: deja
-propuesta y diff. `--apply` solo se usa con orden explícita del operador (R3), y aun así hace backup
-`.bak-<ts>` antes de cada fichero.
+> [!IMPORTANT]
+> - Sin `--run` el script imprime ayuda y no ejecuta nada.
+> - `--fast` evalúa todas las compuertas estructurales, SSOT, MCP y centinelas sin gastar tiempo en banco ciego ni recall.
+> - Cero scripts en `scratch/`: los ejecutables del arnés residen permanentemente en `SCRIPTS/` y `SCRIPTS/harness/`.
+> - Cero mutaciones en modo auditoría: `--run` opera en estricto modo Read-Only; solo `--apply` autoriza escrituras atómicas.
 
-## Qué hace en cada etapa
+---
 
-| # | Etapa | Qué verifica | Artefacto |
-|---|---|---|---|
-| 0 | preflight | proxy `/health`, cuentas disponibles | aborta con exit 3 si el proxy está caído |
-| 1 | registro | catálogo vivo → 79 entradas con TTL | `out/model_state_registry.json` |
-| 2 | contexto | `limit.context` (GO) · `context_length` (OR) · `inputTokenLimit` (Google) | `ctx_status` VERIFIED/UNPUBLISHED |
-| 3 | lint | gramática, ctx real, IDs, duplicados por proveedor | exit 2 si hay deriva |
-| 4 | nombres | `[ESTADO][CTX][MODO]`; con `--apply` reescribe el catálogo | backup + JSONC válido |
-| 5 | allowlist | regenerada desde `/api/v1/models` (precio 0 + tools) | `providers/c7_allowlist.yaml` |
-| 6 | suite | overlay que la Suite consume + cotejo | `SIN_DERIVA` o exit 2 |
-| 7 | banco ciego | 8 tareas × 2 modos × 3 reps, VCR, seed 42, McNemar | `out/publicable_*_v2.json` |
-| 8 | recall | 10 preguntas contra el vault | `out/recall_test.json` |
-| 9 | conmutador | GO⇄FREE atómico con P50/P95/P99 | `out/switch_bench.json` |
-| 10 | **enjambre** | SSOT MCP vs lo que declara cada cliente vs lo que responde Hermes | `hermes_down` / `hermes_disabled` (¡distintos!) |
-| 11 | **revisión externa** | un modelo externo audita el resumen y devuelve JSON cerrado | `revision_externa` con `validado` |
-| 12 | dashboard | recalcula todas las cifras desde los artefactos | `dashboard.html` |
+## 2. Mapa Exhaustivo de Etapas (16 Fases Canónicas)
 
-Salidas: `out/full_audit_<ts>.json` (máquina) · `FULL_AUDIT.md` (persona) · `out/full_audit_<ts>.log` (crudo).
-Códigos: **0** VERDE · **2** ROJO (etapa fallida, lint > 0, Suite con deriva o MCP habilitado caído) · **3** abortado.
+| # | Etapa | Script / Componente | Qué verifica | Criterio de Éxito |
+|---|---|---|---|---|
+| **0** | `preflight` | `curl :8088/health` | Proxy local NIM con cuentas C1/C2/C7/C9 activas | Cuentas disponibles > 0 |
+| **1** | `registro` | `SCRIPTS/harness/model_state_registry.py --build` | Catálogo vivo de modelos con TTL | 79 entradas validadas |
+| **2** | `contexto` | `SCRIPTS/refresh_ctx_from_catalog.py` | Límites reales de contexto de proveedores | `ctx_status` VERIFIED |
+| **3** | `lint` | `SCRIPTS/harness/model_state_registry.py --lint` | Sintaxis, IDs canónicos, no duplicados ni inexistentes | 0 errores de lint |
+| **4** | `nombres` | `SCRIPTS/apply_model_names.py` | Convención `[Ventana]-[F/Pago]-[Nombre]` (Protocolo v30) | JSONC válido |
+| **5** | `allowlist` | `SCRIPTS/gen_c7_allowlist.py` | Regeneración allowlist de modelos gratuitos | YAML generado con modelos |
+| **6** | `mcp_proyeccion`| `SCRIPTS/sync_mcp_projection.py --check` | Paridad `permitidos - disabled` en Antigravity | Proyección idéntica a efectiva |
+| **7** | `ssot_cadena` | `SCRIPTS/ssot_check.py` | Cadena de 9 dominios SSOT (modos, routing, visión, MCP, matcher, oráculo, centinelas, SKILL.md) | Exit code 0 (COHERENTE) |
+| **8** | `gate_produccion`| `SCRIPTS/verify_gate_install.py --audit` | Puerta visual activa, hardlink sin deriva y ausencia de centinelas | Puerta ACTIVA (exit 0) |
+| **9** | `contrato_bucle`| `SCRIPTS/check_dsh_loop_contract.py` | Hook `agent/turn-stopping` intacto en DSH | Contrato no roto |
+| **10**| `mejora_prompt_gate`| `SCRIPTS/check_mejora_prompt_gate.py --quiet` | Blindaje Turno 0 de `/mejora` | Menú interactivo forzado |
+| **11**| `suite_overlay` | `SCRIPTS/suite_overlay_gen.py` | Overlay consumido por la Suite | SIN_DERIVA |
+| **12**| `suite_cotejo` | `SCRIPTS/harness/suite_cotejo.py` | Cotejo de paridad de proveedores | Veredicto conforme |
+| **13**| `switch` | `SCRIPTS/harness_switch.py --bench 20` | Conmutación atómica GO ⇄ FREE | P95 < 1 ms |
+| **14**| `dashboard` | `SCRIPTS/harness_dashboard.py` | Generación de reporte HTML | `dashboard.html` actualizado |
+| **15**| `enjambre` | `hermes mcp list` | Disponibilidad real de servidores MCP SSOT | Caídos = 0 |
 
-## Reglas que el orquestador hace cumplir
+---
 
-1. **Un MCP deshabilitado no es un MCP caído.** `hermes mcp list` marca `✗ disabled` para lo que se apagó
-   a propósito y `✗` a secas para lo que falla; confundirlos inventa una alerta en cada corrida.
-2. **El revisor externo también se audita (R12).** Se le pasa solo el resumen, se le prohíbe hablar de
-   campos ausentes y luego se comprueba que sus cifras y sus tokens técnicos existen en el payload
-   (`validado: false` si inventa). Un veredicto de un modelo que alucina métricas no es evidencia.
-3. **Sin `--apply` no se escribe SSOT.** La corrida por defecto es propuesta + evidencia.
-4. **El veredicto lo decide el artefacto, no la prosa**: etapa fallida, lint o deriva de Suite → ROJO.
-5. **`--fast` es para vigilar, no para publicar**: se salta banco y recall (los dos caros) y nunca debe
-   citarse como certificación.
+## 3. Lecciones Aprendidas y Casos de Diagnóstico (Bitácora de Incidencias)
 
-## Cuándo NO usarlo
+### 3.1. Fallo en `ssot_cadena` o `gate_produccion` por Centinelas (`GATE_TOPE.flag` / `GATE_BROKEN.flag`)
+- **Síntoma**: La auditoría se tiñe de **ROJO** en etapa 7 u 8 con mensaje:
+  `CENTINELA PRESENTE: GATE_TOPE — se cerró un turno con UI sin recibo...`
+- **Causa Raíz**: El plugin de cierre de UI bloqueó un turno previo donde se modificó frontend/HTML/CSS sin evidencia visual válida. El centinela **no se autolimpia** para evitar tapar cierres sin evidencia.
+- **Protocolo de Resolución**:
+  1. Revisar la evidencia que originó el centinela en `scratch/harness_v51/out/GATE_TOPE.flag`.
+  2. Retirar el centinela de forma protocolaria ejecutando:
+     ```bash
+     python3 SCRIPTS/verify_gate_install.py --clear-sentinels
+     ```
+  3. Dejar constancia formal en `memory-bank/journal/` indicando la razón del retiro.
+  4. Re-ejecutar `harness_full_audit.py`.
 
-- Para un solo motor o una caída concreta: `api-engine-availability-audit` (8 pasos, barato).
-- Para cambiar de modo o cadena sin auditar: `f-harness` modo SELECTOR (`harness_mode.sh`).
-- Para descomponer un proyecto: `f-orquestador-floydia`.
+### 3.2. Los 7 Modos del Catálogo v31 (`harness_mode.json`)
+El catálogo tiene **un dueño único** (`harness_mode.json#orchestrator_modes.catalog`). `harness_mode.py`, `harness_mode.sh` y `harness_governor.py` **solo leen**: si alguno vuelve a declarar su propia tabla, la auditoría lo marca como deriva SSOT. La auditoría verifica que el catálogo contenga exactamente estos 7 modos operativos:
+1. `zero_cost_free`: Cerebras, Cloudflare y OpenRouter `:free` ($0.00).
+2. `opencode_resilient`: OpenCode Go (DeepSeek V4.1 Flash) con fallback a Free Tier.
+3. `swarm_pure_free`: fan-out paralelo en proxies NIM locales (`:8088`) con síntesis en Go.
+4. `frontier_on_demand`: OpenCode Go con escalamiento a frontier bajo token humano (R3).
+5. `floydia_director`: DeepSeek V4.1 Flash (conductor) + MiniMax (UI) + especialistas.
+6. `nim_first` **(DEFAULT)**: conductor NIM free (`nim_local/minimaxai/minimax-m3.1-flash`) → fallback OpenCode Go; visión con segunda opinión obligatoria.
+7. `opencode_only`: solo bolsa OpenCode Go, sin conmutar a NIM/OpenRouter free.
+
+### 3.3. Blindajes H1..H8 Verificados en la Arquitectura
+- **Nemotron retirado**: por decisión del operador (2026-11-27) no participa en ninguna cadena. Sustitutos: GLM 5.3 Flash (texto/1M), Qwen 3.8 Flash (visión 9/9) y Gemma/Ernie free.
+- **Veto a Kimi K3 EOL**: `moonshotai/kimi-k3` está extinguido (`410 Gone`) y terminantemente vetado.
+- **Visión Nativa de DeepSeek Flash**: Calibrada 100% (9/9 canarios). Si una tarea tiene `requires_vision: true`, está bloqueado degradar a texto (`ERR_VISION_FALLBACK_BLOCKED`).
+- **Sub-buckets de Presupuesto**: 30% tope ($3.60/5h) para modelos pesados (MiniMax/Pro); 70% ($8.40/5h) reservado para DeepSeek Flash.
+- **Circuit Breaker con Git Dirty**: Ante 429 con cambios locales pendientes, conmuta a `FREE_READONLY`.
+
+### 3.4. Sincronización Multi-Agente Posterior
+Tras cualquier cambio o validación de arnés, ejecutar siempre:
+```bash
+bash SCRIPTS/sync_skills_multiagent.sh --fix
+```
+Garantiza 100% de paridad entre Antigravity IDE, OpenCode Desktop y DeepSeek Harness (DSH).

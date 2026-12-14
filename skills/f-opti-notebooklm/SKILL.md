@@ -75,6 +75,51 @@ python3 SCRIPTS/notebooklm_curator.py --cross-query "despliegue elementor con ta
 
 ---
 
+## 🧵 3.5 Cosecha Multi-Agente de Conversaciones (v2, obligatoria para "enriquecer con todo")
+
+El script histórico `SCRIPTS/enrich_conversations_to_notebooklm.py` sólo lee UN store
+(`~/.gemini/antigravity/brain`) y sólo el primer prompt del usuario: deja fuera los otros
+tres cerebros, OpenCode, Hermes y los hallazgos del asistente. Para "enriquecer con todas
+las iteraciones" usar la cadena nueva:
+
+```bash
+python3 SCRIPTS/nlm_conversation_harvest.py --scan    # inventario real por agente/dominio
+python3 SCRIPTS/nlm_conversation_harvest.py --build   # dossiers en memory-bank/archive/conversaciones_sintesis/v2/
+python3 SCRIPTS/nlm_push_conversations.py --dom all   # sube cada dossier a su cuaderno (idempotente)
+python3 SCRIPTS/nlm_seed_notebooks.py --seed all      # packs internos + URLs verificadas
+python3 SCRIPTS/nlm_index_regen.py --write            # regenera notebook_index.json desde el SSOT
+```
+
+- Stores cubiertos: `antigravity`, `antigravity-cli`, `antigravity-ide` (transcript.jsonl),
+  OpenCode (`opencode.db`: session/message/part), Hermes (`state.db`: sessions/messages), journals.
+- Clasificación por **puntaje** de keywords (no primer match) en 9 dominios; `GENERAL_Y_OTROS` es el cajón.
+- Dossiers capados a ~240 KB para no reventar el límite por fuente.
+
+### Pitfalls medidos (no repetirlos)
+
+1. **`help.mikrotik.com` es una SPA de Confluence**: NotebookLM sólo captura el título
+   (`RouterOS Manual`) y crea cáscaras vacías. Usar `manual.mikrotik.com`: cada página tiene
+   `<ruta>.md`, más `/llms.txt` (índice) y `/llms-full.txt`. Descargar el `.md` y subirlo con
+   `--file`, no con `--url`.
+2. **Cuadernos grandes mutan a medias (regla medida, 2026-12)**: por encima de ~50-60 fuentes,
+   `source add --file` y `source delete` fallan (`API error code 3 INVALID_ARGUMENT` / "Failed to delete"),
+   mientras **`--text` y `--url` siguen funcionando**. Verificado: 66, 81, 96 y 125 fuentes rechazan
+   `--file`; 13, 17 y 28 lo aceptan; el mismo fichero de 60 bytes entra en el cuaderno pequeño y no
+   en el grande. No es tamaño ni capacidad (un cuaderno nuevo aceptó 8 × 300 KB de ficheros).
+   Consecuencias prácticas: (a) para rellenar huecos usa `--text` con el contenido ya exportado
+   (`nlm_fill_gaps.py`); (b) no cuentes con borrar fuentes en cuadernos grandes, así que no los
+   satures de basura; (c) si necesitas mutaciones completas, migra con
+   `nlm_rehab_notebook.py` (exporta contenido → renombra el viejo a `(archivo)` → crea uno nuevo →
+   re-añade URLs vivas) y cierra con `nlm_fill_gaps.py`.
+3. **`nlm source delete` es global**: `nlm source delete <id> --confirm` (no acepta notebook_id);
+   pasar dos posicionales borra el que sea válido y devuelve error igualmente.
+4. **Títulos SSOT ≠ títulos en Google**: verificar con `nlm notebook list --json` antes de mapear;
+   `nlm_index_regen.py --write` corrige conteos, no renombra.
+5. **`--url` bulk puede fallar en silencio**: comprobar con `nlm source list <id> --json` cuántas
+   entraron de verdad (de 9 URLs de MikroTik entraron 2).
+
+---
+
 ## 🔌 4. Consulta vía MCP `notebooklm-mcp` (Alternativa al Browser)
 
 Si el browser no está disponible, usar el MCP `notebooklm-mcp` configurado en `techContext.md`:

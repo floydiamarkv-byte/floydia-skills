@@ -1,6 +1,6 @@
 ---
 name: f-opti-notebooklm
-description: "Curador soberano de NotebookLM para mantener la integridad de cuadernos via notebooklm_curator.py y notebooklm-mcp. Activa al enriquecer cuadernos con transcripciones o hallazgos, auditar cobertura activa o generar resumenes para Memory Bank. No usar para busqueda web abierta."
+description: "Cura y enriquece cuadernos de Google NotebookLM con fuentes y transcripciones. Usar para auditar salud de cuadernos. NO usar para busqueda web abierta (f-investiga) ni sincronizacion local (f-master-update)."
 version: 1.1.0
 ---
 
@@ -20,18 +20,8 @@ Al invocar `/f-opti-notebooklm`, `/opti-notebooklm` o solicitar curar/optimizar 
 ╚═══════════════════════════════════════════════════════════════════╝
 
 ### 📚 Paso 1: Selecciona el o los Cuadernos a Optimizar:
-- `[0]` **Todos los Cuadernos** (Consulta dinámica de cuadernos activos vía SSOT)
-- `[1]` 🐝 **BEE_IoT** (ESP32, LoRa, MQTT, Sensores)
-- `[2]` 📖 **BRANDING** (Design Systems, Manuales, UI Luxury)
-- `[3]` 🌳 **KUAMIKIACHI** (ONG, Arquitectura Web, Comunidad)
-- `[4]` 🎨 **STITCH2ELEMENTOR** (Stitch a WordPress Elementor, MU-Plugins)
-- `[5]` 🕸️ **ARQ_WEB_SCRAPING** (Playwright, Puppeteer, FlareSolverr, Anti-Bot)
-- `[6]` 🛡️ **LINUX_PROXMOX** (Kernel Linux, PVE 8.x, CT114, CT106, ZFS, sysctl)
-- `[7]` 🛡️ **MIKROTIK** (RouterOS v7, MAC Drift, FastTrack, Firewall)
-- `[8]` ⚡ **FLOYDIA_SUITE_MASTER** (PyQt6, SRE Governor, Multi-Cuenta APIs)
-- `[9]` 💼 **CLIENTES_Y_NEGOCIOS** (Evergreen 3.0, WattSaver, C_Crochet, Briefs)
-- `[10]` 🛸 **AGENTS_HARNESS_ENGINEERING** (DeepSeek R1, Hermes, MCPs, Protocolo v27)
-- `[11]` 🪄 **CREATIVE_WEB_AI_ANIMATIONS** (GSAP 3.12+, Three.js, Shaders, Luxury UI)
+- `[0]` **Todos los Cuadernos** (Consulta dinámica de 31 cuadernos activos vía SSOT: `python3 SCRIPTS/notebooklm_curator.py --list`)
+- `[ID/Nombre]` **Cuaderno Específico** (Consulta dinámica vía `python3 SCRIPTS/notebooklm_curator.py --list` o `00_MAPA_OFICIAL_NOTEBOOKLM_31_SSOT.md`)
 
 ---
 

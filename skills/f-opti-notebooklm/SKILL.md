@@ -94,6 +94,33 @@ python3 SCRIPTS/nlm_index_regen.py --write            # regenera notebook_index.
   OpenCode (`opencode.db`: session/message/part), Hermes (`state.db`: sessions/messages), journals.
 - Clasificación por **puntaje** de keywords (no primer match) en 9 dominios; `GENERAL_Y_OTROS` es el cajón.
 - Dossiers capados a ~240 KB para no reventar el límite por fuente.
+- **Idempotencia del push**: el hash del dossier debe excluir las líneas de generación y de
+  cobertura global; si no cambian, el lote se vuelve a subir entero en cada corrida (medido: 13
+  dossiers re-subidos por una sola sesión nueva). `nlm_push_conversations.py --changed-only` usa
+  `.session/nlm_push_state.json` para saltarse lo que no cambió.
+
+### Migrar un cuaderno grande o bloqueado (cadena propia)
+
+Cuando un cuaderno no admite `--file` ni borrados, se migra sin pérdida: exportar el texto
+ingerido de cada fuente (es un backup verificable), reconstruir el cuaderno subiendo ese texto
+con `--text`, y cerrar los huecos comparando origen/destino por URL y título.
+
+```bash
+python3 SCRIPTS/nlm_rehab_notebook.py --notebook <NOMBRE_SSOT> --dry-run   # medir antes
+python3 SCRIPTS/nlm_rehab_notebook.py --notebook <NOMBRE_SSOT>              # exportar + renombrar + crear
+python3 SCRIPTS/nlm_rebuild_from_dumps.py --dir <backup> --old <id_viejo> --title "<título>"
+python3 SCRIPTS/nlm_fill_gaps.py --old <id_viejo> --new <id_nuevo> --dir <backup>
+```
+
+Orden obligatorio: exportar → reconstruir → rellenar huecos → **depurar duplicados por título** →
+actualizar el SSOT (nuevo `id`, redirects de los ids viejos en `DEPRECATED_NOTEBOOK_REDIRECTS`) →
+borrar los cuadernos antiguos. Antes de borrar, verificar que el nuevo responde con citas.
+
+### Consultar sin saber el id del cuaderno
+
+`SCRIPTS/nlm_consultar.py "pregunta"` enruta la pregunta al cuaderno con mejor puntuación del
+curator, la lanza contra Google y devuelve la respuesta con el número de fuentes citadas
+(`--top N` para varios cuadernos, `--notebook <NOMBRE>` para forzar uno).
 
 ### Pitfalls medidos (no repetirlos)
 
@@ -117,6 +144,14 @@ python3 SCRIPTS/nlm_index_regen.py --write            # regenera notebook_index.
    `nlm_index_regen.py --write` corrige conteos, no renombra.
 5. **`--url` bulk puede fallar en silencio**: comprobar con `nlm source list <id> --json` cuántas
    entraron de verdad (de 9 URLs de MikroTik entraron 2).
+6. **Una fuente puede contar como "añadida" y estar vacía**: `source list` la muestra y el estado
+   dice indexada, pero `nlm source content <id>` devuelve 0 caracteres (típico de un vídeo de
+   YouTube no accesible). **El recuento no prueba contenido**: antes de reportar una migración como
+   completa, medir longitud de contenido de las fuentes dudosas y borrar las cáscaras (o
+   declararlas). En un cuaderno grande el borrado puede fallar → priorizar no subirlas.
+7. **`--wait` puede duplicar fuentes bajo carga**: tras un lote grande, el número de fuentes puede
+   superar al de dossiers subidos. Depurar por título (conservar el primer `id` de cada título) y
+   verificar que no quedan duplicados antes de cerrar.
 
 ---
 

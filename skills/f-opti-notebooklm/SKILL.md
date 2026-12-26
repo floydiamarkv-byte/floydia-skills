@@ -20,7 +20,7 @@ Al invocar `/f-opti-notebooklm`, `/opti-notebooklm` o solicitar curar/optimizar 
 ╚═══════════════════════════════════════════════════════════════════╝
 
 ### 📚 Paso 1: Selecciona el o los Cuadernos a Optimizar:
-- `[0]` **Todos los Cuadernos** (Consulta dinámica de 31 cuadernos activos vía SSOT: `python3 SCRIPTS/notebooklm_curator.py --list`)
+- `[0]` **Todos los Cuadernos** (Consulta dinámica de todos los cuadernos activos vía SSOT: `python3 SCRIPTS/notebooklm_curator.py --list`)
 - `[ID/Nombre]` **Cuaderno Específico** (Consulta dinámica vía `python3 SCRIPTS/notebooklm_curator.py --list` o `00_MAPA_OFICIAL_NOTEBOOKLM_31_SSOT.md`)
 
 ---

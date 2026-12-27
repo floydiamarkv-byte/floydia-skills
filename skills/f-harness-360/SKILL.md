@@ -83,16 +83,16 @@ python3 SCRIPTS/harness_full_audit.py --run --apply
 
 ### 3.2. Los 7 Modos del Catálogo v31 (`harness_mode.json`)
 El catálogo tiene **un dueño único** (`harness_mode.json#orchestrator_modes.catalog`). `harness_mode.py`, `harness_mode.sh` y `harness_governor.py` **solo leen**: si alguno vuelve a declarar su propia tabla, la auditoría lo marca como deriva SSOT. La auditoría verifica que el catálogo contenga exactamente estos 7 modos operativos:
-1. `zero_cost_free`: Cerebras, Cloudflare y OpenRouter `:free` ($0.00).
-2. `opencode_resilient`: OpenCode Go (DeepSeek V4.1 Flash) con fallback a Free Tier.
-3. `swarm_pure_free`: fan-out paralelo en proxies NIM locales (`:8088`) con síntesis en Go.
+1. `zero_cost_free`: NIM estricto `$0.00` sin consumo de bolsa OpenCode Go.
+2. `opencode_resilient` **(DEFAULT catálogo)**: OpenCode Go (DeepSeek V4.1 Flash) con fallback resiliente.
+3. `swarm_pure_free`: fan-out paralelo 100% gratuito en subagentes con síntesis económica en Go.
 4. `frontier_on_demand`: OpenCode Go con escalamiento a frontier bajo token humano (R3).
 5. `floydia_director`: DeepSeek V4.1 Flash (conductor) + MiniMax (UI) + especialistas.
-6. `nim_first` **(DEFAULT)**: conductor NIM free (`nim_local/minimaxai/minimax-m3.1-flash`) → fallback OpenCode Go; visión con segunda opinión obligatoria.
+6. `nim_first`: conductor NIM free (`nim_strict`) → fallback OpenCode Go; visión con segunda opinión obligatoria.
 7. `opencode_only`: solo bolsa OpenCode Go, sin conmutar a NIM/OpenRouter free.
 
 ### 3.3. Blindajes H1..H8 Verificados en la Arquitectura
-- **Nemotron retirado**: por decisión del operador (2026-11-27) no participa en ninguna cadena. Sustitutos: GLM 5.3 Flash (texto/1M), Qwen 3.8 Flash (visión 9/9) y Gemma/Ernie free.
+- **Familia Nemotron (actualización 2026-12-25)**: veto levantado por el operador únicamente para los slugs verificados en vivo con `tool_calling` (`nemotron-3.5-super-vl-120b-a12b`, `nemotron-3.5-lightning-30b-a3b`, `nemotron-3-nano-omni-30b-a3b-reasoning`); se mantiene vetado `nvidia/nemotron-3-ultra-550b-a55b` (`404` upstream).
 - **Veto a Kimi K3 EOL**: `moonshotai/kimi-k3` está extinguido (`410 Gone`) y terminantemente vetado.
 - **Visión Nativa de DeepSeek Flash**: Calibrada 100% (9/9 canarios). Si una tarea tiene `requires_vision: true`, está bloqueado degradar a texto (`ERR_VISION_FALLBACK_BLOCKED`).
 - **Sub-buckets de Presupuesto**: 30% tope ($3.60/5h) para modelos pesados (MiniMax/Pro); 70% ($8.40/5h) reservado para DeepSeek Flash.

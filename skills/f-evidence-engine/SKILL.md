@@ -1,39 +1,37 @@
 ---
 name: f-evidence-engine
-description: "Certifica mecanicamente hitos bajo el contrato de evidencia E5 antes de declarar tareas resueltas. Activa al verificar hash SHA256, exit code 0 de suites o aserciones Playwright en CT114. No usar para cierres basados en texto plano ni ejecucion del pipeline 360."
+description: "Certifica mecanicamente hitos bajo contrato E5 con hashes SHA256 y suites. USAR para validar afirmaciones de cierre. NO USAR para investigacion abierta (f-investiga) ni reportes generales (f-harness-360)."
 version: 1.0.0
 ---
 
 # Skill: Evidence & Certification Engine (`f-evidence-engine` v1.0)
 ## Verification Plane & Deterministic Evidence Gate
 
-> **Propósito**: Mecanizar el principio rector de gobernanza del ecosistema: **"Evidencia antes de Afirmar"**. Ningún agente de IA puede declarar un objetivo o hito como resuelto basándose únicamente en suposiciones, salidas inferidas o respuestas de texto plano. Debe aportarse un comprobante criptográfico o técnico verificable.
+> **Propósito**: Mecanizar el principio rector **"Evidencia antes de Afirmar"**. Ningún agente declara un hito resuelto sin comprobante criptográfico o técnico verificable.
 
 ---
 
-## 🎯 1. Tipos de Certificación Mecánica
+## 1. Tipos de Certificación Mecánica
 
 ```bash
-# 1. Certificar que un archivo existe y obtener su hash SHA256 inmutable
+# 1. Certificar existencia y hash SHA256 de un archivo
 python3 SCRIPTS/evidence_engine.py --claim file --target "dist.tar.gz"
 
-# 2. Certificar que una suite de pruebas o comando finalizó con éxito (exit code 0)
+# 2. Certificar salida exitosa (exit code 0) de un comando o suite
 python3 SCRIPTS/evidence_engine.py --claim command --target "npm test"
 
-# 3. Certificar aserciones remotas de Playwright CT114
+# 3. Certificar aserciones remotas de Playwright <CT_QA>
 python3 SCRIPTS/evidence_engine.py --claim assertions --target "qa_summary.json"
 
-# 4. Certificación por Enjambre Multiconsulta (Consenso 5 Motores a $0.00)
+# 4. Certificación por Enjambre Multiconsulta (SSOT: ENJAMBRE_5_MOTORES_SSOT.md)
 python3 SCRIPTS/evidence_engine.py --claim consensus --target "hipotesis_o_resultado.txt"
 ```
 
-> **Regla de Consenso del Enjambre**: la composición de motores y reglas de consenso NO se definen aquí (SSOT): leer `memory-bank/prompts/ENJAMBRE_5_MOTORES_SSOT.md`. El recibo se valida únicamente con mayoría calificada (≥4/5 votos afirmativos sin alucinaciones) sobre los motores vivos definidos en ese SSOT.
-
 ---
 
-## 🛡️ 2. El Contrato de Evidencia E5
+## 2. El Contrato de Evidencia E5
 
-Todo ticket, tarea o journal que aspire a declararse como `DONE` debe adjuntar el bloque de recibo emitido en `.session/evidence/`:
+Todo cierre `DONE` debe adjuntar el bloque de recibo emitido en `.session/evidence/`:
 
 ```json
 {
@@ -41,21 +39,32 @@ Todo ticket, tarea o journal que aspire a declararse como `DONE` debe adjuntar e
   "claim_type": "command_exit_code",
   "target": "python3 SCRIPTS/skill_lint.py",
   "verified": true,
-  "evidence": {
-    "exit_code": 0,
-    "stdout_snippet": "18 skills activas 100% PASS"
-  },
+  "evidence": { "exit_code": 0, "stdout_snippet": "suite skills PASS" },
   "evidence_receipt": ".session/evidence/evidence_a1b2c3d4.json"
 }
 ```
 
 ---
 
-## 🔄 3. Compatibilidad Multi-Agente
+## 3. Red-Team de Skills & Cierre de Calidad
+
+Para auditar skills/prompts antes de promoverlos:
+1. Seguir el protocolo verbatim + SHA-256 + matriz `CUMPLE / AMBIGUO / VIOLA` en `references/redteam_skills_protocol.md`.
+2. Ejecutar los linters y el chequeo de paridad (con guarda anti-autosymlink):
+   ```bash
+   python3 SCRIPTS/skill_lint.py
+   python3 SCRIPTS/lint_skills.py --root $WORKSPACE_ROOT
+   bash SCRIPTS/sync_skills_multiagent.sh --check
+   ```
+3. Ante fallos recurrentes, registrar causa raíz con `python3 SCRIPTS/error_reflexion.py log`.
+
+---
+
+## 4. Compatibilidad Multi-Agente
 
 | Agente | Soporte | Notas |
 |---|:---:|---|
-| **Antigravity IDE** | ✅ Completo | Ejecución en el rol Revisor del arnés |
+| **Antigravity IDE** | ✅ Completo | Rol Revisor del arnés |
 | **OpenCode CLI** | ✅ Completo | Certificación determinista vía CLI |
 | **DeepSeek Harness** | ✅ Completo | Salida estricta con código de salida |
-| **Hermes CLI** | ✅ Completo | Auditoría previa a la redacción del journal |
+| **Hermes CLI** | ✅ Completo | Auditoría previa al journal |

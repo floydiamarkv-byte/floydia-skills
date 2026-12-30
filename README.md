@@ -35,6 +35,12 @@ La suite **FloydIA Agent Skills** reúne los protocolos y herramientas agéntica
 | **`f-descripcion`** | `/f-descripcion` | **Handoff del Entorno**: documento autocontenido y verificado para que otra IA entienda el entorno sin contexto previo. |
 | **`f-opti-floydia`** | `/f-opti` | **SRE Governor del Ecosistema**: auditoría de hardware, red, Proxmox, MikroTik, agentes y cuellos de botella con evidencia. |
 | **`f-update-floydia`** | `/f-update` | **Actualización y Disaster Recovery**: Arch/AUR, Flatpak, firmware, indexación de activos y regeneración de `CODEX_FLOYDIA.md`. |
+| **`f-sre-proxmox-mikrotik`** | `/f-sre-proxmox-mikrotik` | **SRE Proxmox, MikroTik & Linux**: diagnóstico y remediación segura `R0→R2` con doble reloj anti-hang y sonda solo-lectura. |
+| **`f-visual-assets`** | `/f-visual-assets` | **Activos Visuales IA & WebP**: matrices de prompts, flyers deterministas HTML→PNG, pipeline Scroll-Scrub y auditor de presupuesto KB. |
+| **`f-woo-enterprise`** | `/f-woo-enterprise` | **WooCommerce Enterprise**: multimoneda dinámica con fallback seguro, checkout idempotente, silos SEO 4 niveles y `dataLayer` GA4 sin PII. |
+| **`f-web-brandbook`** | `/f-web-brandbook` | **Brandbook & Arquitectura Web**: motor Triple-Archetype (A/B/C), diseño anti-AI-slop, *tracer bullet* y copys AIDA. |
+| **`f-storage-recycle`** | `/f-storage-recycle` | **Almacenamiento & Reciclaje Seguro**: detección R0 de duplicados híbridos (Local/Temp/Cloud `rclone lsf`) y reciclaje reversible `.recycle/`. |
+| **`f-cron-policy`** | `/f-cron-policy` | **Política `$0.00` para Crons**: gobernanza y auditoría de tareas programadas (`no_agent`, modelos `$0.00` explícitos y verificación). |
 
 > Los IDs `f-client-router`, `f-env-descriptor` y `f-harness-workflow` se conservan como alias de compatibilidad (ocultos del router).
 

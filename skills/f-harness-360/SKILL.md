@@ -2,7 +2,7 @@
 name: f-harness-360
 description: "Ejecuta la auditoria integral y certificacion holistica de la cadena agentica. Usar en validaciones punta a punta. NO usar para conmutacion puntual de modos (f-harness) ni desarrollo web (f-orquestador-floydia)."
 version: 2.1.0
-author: HermesHP15
+author: FloydIA
 metadata:
   hermes:
     tags: [harness, routing, audit, swarm, orchestration, evidence, v30]
@@ -20,7 +20,7 @@ Este skill ejecuta la validación holística de toda la cadena agéntica de Floy
 El ejecutor real del pipeline es `SCRIPTS/harness_full_audit.py` regido por el SSOT declarativo `SCRIPTS/harness_spec.py`:
 
 ```bash
-cd /home/tec/Dropbox/ANTIGRAVITY_PROJECTS
+cd $WORKSPACE_ROOT
 
 # Autotest de contrato y paridad binaria (< 2 s):
 python3 SCRIPTS/tests/test_harness_contract.py

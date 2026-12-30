@@ -22,8 +22,8 @@ Al invocar `/f-opti`, `/opti`, `/opti-floydia` o al solicitar auditar el ecosist
 Selecciona una acción respondiendo con el **número** correspondiente:
 
 1️⃣ **Diagnóstico Completo del Ecosistema**
-   ↳ Sonda `ecosystem_probe.py`: HP15 (CPU, RAM, ZRAM, PSI, Load), HP45, MikroTik
-     (192.168.1.1), Proxmox (192.168.1.220), CT114 Playwright (:3000), CT106 (:8384),
+   ↳ Sonda `ecosystem_probe.py`: $PRIMARY_HOST (CPU, RAM, ZRAM, PSI, Load), $SECONDARY_HOST, MikroTik
+     ($ROUTER_HOST), Proxmox ($PVE_HOST), <CT_QA> Playwright (:3000), <CT_VAULT> (:8384),
      MCPs, Token Budget + estado de BACKUP (último manifest SHA256), HEARTBEATS y LOGS
      de `guard_command`.
 
@@ -43,7 +43,7 @@ Selecciona una acción respondiendo con el **número** correspondiente:
      LINUX_PROXMOX / PROMPT_ENGINEERING.
 
 5️⃣ **Auditoría de Red, MikroTik & APIs de IA**
-   ↳ Mide latencias TCP hacia Proxmox CT114 (Playwright WS), CT106, RouterOS y
+   ↳ Mide latencias TCP hacia Proxmox <CT_QA> (Playwright WS), <CT_VAULT>, RouterOS y
      resolución DNS de Google AI, Anthropic y OpenRouter.
 
 6️⃣ **Rescate de Emergencia Anti-Hang (< 1s)**
@@ -58,7 +58,7 @@ Selecciona una acción respondiendo con el **número** correspondiente:
      flujo Líder→Explorador→Implementador→Revisor.
 
 9️⃣ **🗺️ Mapa Mental / Infograma del Ecosistema**
-   ↳ Mermaid completo de HP15 ↔ Proxmox ↔ Red ↔ Cloud + prompt para infograma visual
+   ↳ Mermaid completo de $PRIMARY_HOST ↔ Proxmox ↔ Red ↔ Cloud + prompt para infograma visual
      premium (sanitizado).
 
 🔟 **📜 Escaneo de Prompts Históricos & Enriquecimiento**
@@ -130,32 +130,32 @@ python3 .agents/skills/f-opti-floydia/scripts/dual_prompt_generator.py
 
 1. **Verificar el último backup del ecosistema** (P8 — no certificar sin artefacto):
 ```bash
-ls -la /home/tec/Dropbox/BACKUP_MEM_ENV/                    # alternativo: /mnt/nas/BACKUP_MEM_ENV
-cd /home/tec/Dropbox/BACKUP_MEM_ENV && sha256sum -c *.sha256   # debe decir "La suma coincide"
-tail -2 /home/tec/Dropbox/ANTIGRAVITY_PROJECTS/SCRIPTS/logs/backup_ecosistema.log  # línea "OK"
-ls -la /home/tec/.cache/cron_heartbeats/backup_ecosistema       # heartbeat presente
+ls -la $HOME/Dropbox/BACKUP_MEM_ENV/                    # alternativo: /mnt/nas/BACKUP_MEM_ENV
+cd $HOME/Dropbox/BACKUP_MEM_ENV && sha256sum -c *.sha256   # debe decir "La suma coincide"
+tail -2 $WORKSPACE_ROOT/SCRIPTS/logs/backup_ecosistema.log  # línea "OK"
+ls -la $HOME/.cache/cron_heartbeats/backup_ecosistema       # heartbeat presente
 # un .age SIN su .sha256 = backup parcial → NO certificar y borrar
 ```
 
 2. **Prueba de restauración** (no destructiva, en scratch/):
 ```bash
-mkdir -p /home/tec/Dropbox/ANTIGRAVITY_PROJECTS/scratch/restore_probe
-ls -1 /home/tec/Dropbox/BACKUP_MEM_ENV/eco_backup_*.tar.gz.age | head -1 | \
-  xargs -I{} age -d -i /home/tec/.secrets/age.key {} | tar -tzf - | head -20
+mkdir -p $WORKSPACE_ROOT/scratch/restore_probe
+ls -1 $HOME/Dropbox/BACKUP_MEM_ENV/eco_backup_*.tar.gz.age | head -1 | \
+  xargs -I{} age -d -i $HOME/.secrets/age.key {} | tar -tzf - | head -20
 # Lista contenidos SIN extraer: verifica integridad del archivo cifrado sin escribir nada en el workspace
 ```
 
 3. **Estado del enforcement mecánico**:
 ```bash
-echo 'echo test_safe' | python3 /home/tec/Dropbox/ANTIGRAVITY_PROJECTS/SCRIPTS/guard_command.py && echo "guard PERMITE seguro"
-echo 'rm -rf /tmp/x' | python3 /home/tec/Dropbox/ANTIGRAVITY_PROJECTS/SCRIPTS/guard_command.py ; echo "guard BLOQUEA destructivo (exit=$?)"
-tail -5 /home/tec/Dropbox/ANTIGRAVITY_PROJECTS/SCRIPTS/logs/guard_command.log 2>/dev/null
+echo 'echo test_safe' | python3 $WORKSPACE_ROOT/SCRIPTS/guard_command.py && echo "guard PERMITE seguro"
+echo 'rm -rf /tmp/x' | python3 $WORKSPACE_ROOT/SCRIPTS/guard_command.py ; echo "guard BLOQUEA destructivo (exit=$?)"
+tail -5 $WORKSPACE_ROOT/SCRIPTS/logs/guard_command.log 2>/dev/null
 ```
 
 4. **Heartbeats de crons**:
 ```bash
-python3 /home/tec/Dropbox/ANTIGRAVITY_PROJECTS/SCRIPTS/check_heartbeats.py; echo "exit=$?"
-cat /home/tec/.cache/cron_heartbeats/ALERT_CRONS_MUERTOS 2>/dev/null || echo "sin alertas activas"
+python3 $WORKSPACE_ROOT/SCRIPTS/check_heartbeats.py; echo "exit=$?"
+cat $HOME/.cache/cron_heartbeats/ALERT_CRONS_MUERTOS 2>/dev/null || echo "sin alertas activas"
 ```
 
 5. **Reporte estructurado** (tabla): componente | estado | evidencia (ruta/comando) | severidad:
@@ -230,13 +230,13 @@ ps aux | grep -E '(hermes|opencode|antigravity|gemini|deepseek|claude)' | grep -
   awk '{printf "%-10s PID:%-6s CPU:%-5s MEM:%-5s CMD:%s\n", $1, $2, $3, $4, $11}'
 
 # Symlinks de skills (verificar integridad en TODOS los agentes: Antigravity/, OpenCode, Codex, Hermes)
-find /home/tec/.opencode/skills/ -type l -exec sh -c 'test -e "$1" || echo "ROTO: $1"' _ {} \;
-find /home/tec/.codex/skills/ -type l -exec sh -c 'test -e "$1" || echo "ROTO: $1"' _ {} \;
-find /home/tec/.hermes/skills/ -type l -exec sh -c 'test -e "$1" || echo "ROTO: $1"' _ {} \; 2>/dev/null
-find /home/tec/Dropbox/ANTIGRAVITY_PROJECTS/.agents/skills/ -maxdepth 1 -type d -name 'f-*' | wc -l
+find $HOME/.opencode/skills/ -type l -exec sh -c 'test -e "$1" || echo "ROTO: $1"' _ {} \;
+find $HOME/.codex/skills/ -type l -exec sh -c 'test -e "$1" || echo "ROTO: $1"' _ {} \;
+find $HOME/.hermes/skills/ -type l -exec sh -c 'test -e "$1" || echo "ROTO: $1"' _ {} \; 2>/dev/null
+find $WORKSPACE_ROOT/.agents/skills/ -maxdepth 1 -type d -name 'f-*' | wc -l
 
 # MCPs activos en configuración
-python3 -c "import json; d=json.load(open('/home/tec/.gemini/config/mcp_config.json')); print(f'MCPs configurados: {len(d.get(\"mcpServers\",{}))}'); [print(f'  - {k}') for k in d.get('mcpServers',{})]" 2>/dev/null
+python3 -c "import json; d=json.load(open('$HOME/.gemini/config/mcp_config.json')); print(f'MCPs configurados: {len(d.get(\"mcpServers\",{}))}'); [print(f'  - {k}') for k in d.get('mcpServers',{})]" 2>/dev/null
 
 # Logs recientes de errores de agentes
 journalctl --user -p err --since "1 hour ago" --no-pager 2>/dev/null | tail -30
@@ -261,24 +261,24 @@ journalctl --user -p err --since "1 hour ago" --no-pager 2>/dev/null | tail -30
 
 ```mermaid
 graph TB
-    subgraph "HP15 Local (Arch/EndeavourOS)"
+    subgraph "$PRIMARY_HOST Local (Arch/EndeavourOS)"
         AGY["🛸 Antigravity IDE"]
         OC["💻 OpenCode CLI"]
         HER["🔮 Hermes CLI"]
         DS["🧠 DeepSeek R1"]
-        MB["📦 Memory Bank<br/>(Syncthing ↔ CT106)"]
+        MB["📦 Memory Bank<br/>(Syncthing ↔ <CT_VAULT>)"]
         SCRIPTS["⚙️ SCRIPTS/"]
         SKILLS["🎯 Skills (12+)"]
     end
     
-    subgraph "Proxmox VE (192.168.1.220)"
-        CT114["🟢 CT114 ubuntu-hybrid<br/>Playwright :3000<br/>FlareSolverr :8191<br/>FFmpeg QSV / Tdarr"]
-        CT106["🟢 CT106 Vault Obsidian<br/>Syncthing :8384"]
+    subgraph "Proxmox VE ($PVE_HOST)"
+        <CT_QA>["🟢 <CT_QA> ubuntu-hybrid<br/>Playwright :3000<br/>FlareSolverr :8191<br/>FFmpeg QSV / Tdarr"]
+        <CT_VAULT>["🟢 <CT_VAULT> Vault Obsidian<br/>Syncthing :8384"]
     end
     
     subgraph "Red Local"
-        MK["🛡️ MikroTik (192.168.1.1)<br/>RouterOS v7"]
-        HP45["💻 HP45 Réplica (192.168.1.205)"]
+        MK["🛡️ MikroTik ($ROUTER_HOST)<br/>RouterOS v7"]
+        $SECONDARY_HOST["💻 $SECONDARY_HOST Réplica ($SECONDARY_HOST_IP)"]
     end
     
     subgraph "Cloud / APIs"
@@ -293,8 +293,8 @@ graph TB
     AGY --> SKILLS
     OC --> SKILLS
     HER --> SKILLS
-    MB <-->|Syncthing| CT106
-    AGY -->|Playwright WS| CT114
+    MB <-->|Syncthing| <CT_VAULT>
+    AGY -->|Playwright WS| <CT_QA>
     AGY -->|Browser| NLM
     SCRIPTS -->|TCP Probes| MK
     SCRIPTS -->|API Calls| GAPI

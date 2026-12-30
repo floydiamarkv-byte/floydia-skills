@@ -24,7 +24,7 @@ sys.path.insert(0, str(PROJ / "SCRIPTS"))
 from env_loader import load_env  # noqa: E402
 
 ENV = load_env()
-UA = {"User-Agent": "opencode/1.4.9 (linux x64)", "x-opencode-session": "hp15-registry"}
+UA = {"User-Agent": "opencode/1.4.9 (linux x64)", "x-opencode-session": "$PRIMARY_HOST-registry"}
 TTL_DAYS = 7
 # ctx puede ser "?" cuando el proveedor no publica límites y aún no se ha sondeado
 GRAMMAR = re.compile(r"^\[(\?|OK|DEGRADED|RETIRED)\]\[(\?|[0-9]+[kM])\]\[(GO|F)(?:·C[0-9])?\]\s.+")

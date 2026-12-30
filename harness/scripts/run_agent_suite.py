@@ -18,13 +18,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
 import time
 from pathlib import Path
 
-PROJ = Path("/home/tec/Dropbox/ANTIGRAVITY_PROJECTS")
+PROJ = Path(os.environ.get("WORKSPACE_ROOT", "."))
 SUITE = PROJ / "memory-bank/prompts/SUITE_VERIFICACION_HARNESS_4_AGENTES_V32.md"
 OUT = PROJ / "scratch/harness_v51/out/agent_suite"
 TS = time.strftime("%Y%m%d-%H%M%S")

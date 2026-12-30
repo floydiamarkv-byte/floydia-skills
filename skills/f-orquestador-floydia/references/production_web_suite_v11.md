@@ -2,7 +2,7 @@
 
 > **Autoridad:** Agente Director / Suite FloydIA  
 > **Alcance:** Proyectos web institucionales, landings B2B, portales de catálogo y tiendas para clientes.  
-> **Origen:** Lecciones consolidadas del despliegue en producción de Evergreen Technologies C.A. (evergreenvzla.com).
+> **Origen:** Lecciones consolidadas del despliegue en producción de Client Example Corp. (example.com).
 
 ---
 

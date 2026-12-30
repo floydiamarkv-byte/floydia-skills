@@ -22,7 +22,7 @@ Al curar un cuaderno o generar documentos de síntesis para NotebookLM (`source_
 2. **Explicación Intuitiva (Técnica Feynman)**: Analogía simple y clara para no expertos.
 3. **Mecanismo Operativo Real**: Cómo funciona a bajo nivel (flujo de datos, algoritmos, arquitectura).
 4. **Anti-Patrón Común**: Qué error comete el 90% de los desarrolladores al implementarlo.
-5. **Ejemplo en Producción**: Caso práctico aplicado a nuestro stack (Arch Linux, Proxmox CT114, Colab GPU, WordPress, etc.).
+5. **Ejemplo en Producción**: Caso práctico aplicado a nuestro stack (Arch Linux, Proxmox <CT_QA>, Colab GPU, WordPress, etc.).
 
 ### Pilar 2: 3 Debates de Expertos (Tesis vs Antítesis)
 1. **Punto de Conflicto**: Dilema arquitectural o técnico no resuelto.

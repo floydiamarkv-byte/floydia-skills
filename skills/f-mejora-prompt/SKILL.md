@@ -132,19 +132,19 @@ stateDiagram-v2
 
 | Fuente | Uso permitido | Modos | Capa |
 |---|---|:---:|---|
-| `memory-bank/core/lessons-learned.md` | Guardrails pertinentes (máx. 3 lecciones, ≤300 tokens) | 1, 3, 4*, 5, 7, 10 | HP15 (espejo) |
-| `memory-bank/prompts/MOC_PROMPT_ENGINEERING_MASTERY.md` | Taxonomía de prompt engineering | 1, 3, 4*, 5, 7, 10 | HP15 (espejo) |
+| `memory-bank/core/lessons-learned.md` | Guardrails pertinentes (máx. 3 lecciones, ≤300 tokens) | 1, 3, 4*, 5, 7, 10 | $PRIMARY_HOST (espejo) |
+| `memory-bank/prompts/MOC_PROMPT_ENGINEERING_MASTERY.md` | Taxonomía de prompt engineering | 1, 3, 4*, 5, 7, 10 | $PRIMARY_HOST (espejo) |
 | `memory-bank/prompts/CATALOGO_HISTORICO_PROMPTS_OPTIMIZADOS.md` | Duplicados (`≥0.85`) y patrones previos | 1, 4*, 5, 7, 10 | vault vivo |
-| `memory-bank/prompts/*.md` | Escaneo de plantillas y suites (CAT_01…CAT_08) | 5, 10 | HP15 (espejo) |
+| `memory-bank/prompts/*.md` | Escaneo de plantillas y suites (CAT_01…CAT_08) | 5, 10 | $PRIMARY_HOST (espejo) |
 | **Obsidian MCP `search-vault`** | Notas, MOCs y wikilinks del tema | **1, 3, 4*, 5, 7, 9, 10** | vault vivo |
 | **NotebookLM (`notebooklm_curator.py --query` / `--cross-query`)** | Enrutamiento y consulta a cuadernos | **1 (dirigido), 4*, 5 (exhaustivo), 7, 9, 10** | Remoto |
 | Cuaderno de prompt engineering (se localiza con `--list`) | Doctrina de prompting | 1, 4*, 5, 7, 9, 10 | Remoto |
-| `SCRIPTS/model_router.md` + `harness_mode.json` | Capacidad LRM/instruccional y motor objetivo | 1–10 | HP15 |
-| `SCRIPTS/graph_index.py` · `CLIENTES/*` · `FLOYDIA/*` | Auto-grounding de rutas y grafos de dominio (§3.1) | 1, 3, 4*, 5, 7, 10 | HP15 |
-| `SCRIPTS/harness_api_scan.py` · `bench_capacidad.py` · `SCRIPTS/enjambre/` | Inventario de APIs, benchmark y consenso | 6, 8, 10 | HP15 |
-| `memory-bank/journal/*.md` | Soluciones y handoffs previos | 5, 9, 10 | HP15 |
-| `memory-bank/technical/`, `events/`, `external_knowledge/` | Estado del sistema y errores | 1, 3, 4*, 5, 7, 9, 10 | HP15 |
-| `SCRIPTS/vault_mirror.sh` · `vault_pull_ct106.sh` · `sync_skills_multiagent.sh` · `cordis.patch.yml` | Salud del espejo, emergencia y sincronización (§4, §7, §8) | 4*, 7, 9 | HP15 |
+| `SCRIPTS/model_router.md` + `harness_mode.json` | Capacidad LRM/instruccional y motor objetivo | 1–10 | $PRIMARY_HOST |
+| `SCRIPTS/graph_index.py` · `CLIENTES/*` · `FLOYDIA/*` | Auto-grounding de rutas y grafos de dominio (§3.1) | 1, 3, 4*, 5, 7, 10 | $PRIMARY_HOST |
+| `SCRIPTS/harness_api_scan.py` · `bench_capacidad.py` · `SCRIPTS/enjambre/` | Inventario de APIs, benchmark y consenso | 6, 8, 10 | $PRIMARY_HOST |
+| `memory-bank/journal/*.md` | Soluciones y handoffs previos | 5, 9, 10 | $PRIMARY_HOST |
+| `memory-bank/technical/`, `events/`, `external_knowledge/` | Estado del sistema y errores | 1, 3, 4*, 5, 7, 9, 10 | $PRIMARY_HOST |
+| `SCRIPTS/vault_mirror.sh` · `vault_pull_remote.sh` · `sync_skills_multiagent.sh` · `cordis.patch.yml` | Salud del espejo, emergencia y sincronización (§4, §7, §8) | 4*, 7, 9 | $PRIMARY_HOST |
 
 > `4*` = cuando el Modo 4 enruta al Modo 1.
 
@@ -172,30 +172,30 @@ No inlines reglas de dominio en el prompt: **apunta** a la fuente. Congelar regl
 Cadena verificada (2026-11-11). Tres capas, **una sola autoridad**:
 
 ```
-CT106 /root/memory-bank                 ← autoridad de la bóveda (compactador)
+<CT_VAULT> /root/memory-bank                 ← autoridad de la bóveda (compactador)
    ⇅ Syncthing (folder qe53z-2tply, ACTIVO)
-~/.local/share/floydia/memory-bank      ← VAULT VIVO en HP15 (lo indexa el MCP)
+~/.local/share/floydia/memory-bank      ← VAULT VIVO en $PRIMARY_HOST (lo indexa el MCP)
    ⇅ rsync local 03:35, sin SSH  ← SCRIPTS/vault_mirror.sh
 <workspace>/memory-bank                 ← espejo de trabajo (rutas relativas de scripts)
 ```
 
 | Recurso | Ruta | Rol |
 |---|---|---|
-| Bóveda canónica | CT106 `/root/memory-bank` | autoridad; solo el compactador escribe `core/` |
+| Bóveda canónica | <CT_VAULT> `/root/memory-bank` | autoridad; solo el compactador escribe `core/` |
 | **Vault vivo** | `~/.local/share/floydia/memory-bank` | **MCP `obsidian-mcp-rs`** · fresco por Syncthing (el conteo se consulta, no se escribe) |
 | Espejo de trabajo | `<workspace>/memory-bank` | lo que leen los scripts y donde caen los journals |
 
 1. **Obsidian MCP**: `~/.dsh/profiles/{web,headless}/cordis.patch.yml` → `args: [.../floydia/memory-bank]`. **Nunca** apuntes el MCP a un directorio estático sin refresco: eso produjo el fallo "el skill ya no busca en Obsidian" (un espejo casi vacío parecía "sin acceso").
 2. **Salud del espejo**: `bash SCRIPTS/vault_mirror.sh --check` → **exit 1** si supera 36 h o baja del 90 % de cobertura. Cron diario 03:35 (tras el watchdog 03:20).
-3. **Emergencia** (Syncthing o CT106 caídos): `bash SCRIPTS/vault_pull_ct106.sh` — pull por SSH con `--verify` / `--dry-run`.
-4. **Escribir**: notas de conocimiento → **vault vivo** (Syncthing las propaga a CT106). `core/` **jamás** se edita desde HP15 (Contrato 10).
-5. **Acceso CT106** (única ruta verificada): `ssh root@192.168.1.220 'pct exec 106 -- ls /root/memory-bank/prompts'`. `tec@192.168.1.232` y `tec@192.168.1.238` **no aceptan SSH**.
+3. **Emergencia** (Syncthing o <CT_VAULT> caídos): `bash SCRIPTS/vault_pull_remote.sh` — pull por SSH con `--verify` / `--dry-run`.
+4. **Escribir**: notas de conocimiento → **vault vivo** (Syncthing las propaga a <CT_VAULT>). `core/` **jamás** se edita desde $PRIMARY_HOST (Contrato 10).
+5. **Acceso <CT_VAULT>** (única ruta verificada): `ssh root@$PVE_HOST 'pct exec 106 -- ls /root/memory-bank/prompts'`. `tec@$CT_VAULT_HOST` y `tec@$CT_QA_HOST` **no aceptan SSH**.
 6. **Regla DEGRADADA** (orden único, idéntico al de `pipeline-profundo.md`): si el MCP `search-vault` o NotebookLM no responden en **20 s**, marca la fuente `DEGRADADA` y busca por este orden: **(a)** `grep -riFl -- "<tema>" ~/.local/share/floydia/memory-bank` (vault vivo, fresco por Syncthing); **(b)** solo si (a) falta o está vacío, `grep -riFl -- "<tema>" memory-bank/` tras validar con `bash SCRIPTS/vault_mirror.sh --check`. **Nunca** afirmes "no tengo acceso" (Contrato 15).
-7. **Prohibido inventar rutas**: solo se citan las de §2, §3, §3.1, §4, §7, §8 y §9 (incluye `vault_mirror.sh`, `vault_pull_ct106.sh` y `sync_skills_multiagent.sh`). Cualquier otra se marca `DESCONOCIDO`.
+7. **Prohibido inventar rutas**: solo se citan las de §2, §3, §3.1, §4, §7, §8 y §9 (incluye `vault_mirror.sh`, `vault_pull_remote.sh` y `sync_skills_multiagent.sh`). Cualquier otra se marca `DESCONOCIDO`.
 
 ## ⏱️ 5. GOBERNANZA DE TIMEOUTS Y ANTI-HANG
 
-- Toda fuente remota (MCP, `notebooklm_curator.py`, SSH CT106, APIs) va con **timeout 20 s** y degradación elegante.
+- Toda fuente remota (MCP, `notebooklm_curator.py`, SSH <CT_VAULT>, APIs) va con **timeout 20 s** y degradación elegante.
 - **Sanitización obligatoria** de todo valor interpolado en CLI: debe casar `^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑ][a-zA-Z0-9 _áéíóúÁÉÍÓÚñÑ.-]{0,119}$` y **no contener `..`** (primer carácter siempre alfanumérico: nunca `-`, que sería leído como flag). Prohibido interpolar `$()`, backticks, `;`, `|`, `&`, `'`, `"`, `<`, `>`, `` ` `` ni saltos de línea. Usar **`--`** antes del argumento posicional en `grep -F --`, `graph_index.py search --` y `notebooklm_curator.py --query --`. Si no casa: **se rechaza el valor**, no se "escapa".
 - Prohibido `find /` o escaneos masivos: usa §3 y el índice `SCRIPTS/graph_index.py search "<tema>"` (~0,2 s) antes de `graphify query` (~120 s).
 
@@ -206,8 +206,8 @@ Prohibido **leer hacia el contexto** y prohibido **incluir en el prompt** valore
 ## 🔄 7. IDEMPOTENCIA Y ARCHIVADO (opción `d`)
 
 - Operaciones de solo lectura sobre índices y vault. Sin efectos secundarios destructivos.
-- **Archivado real**: anexar a `~/.local/share/floydia/memory-bank/prompts/CATALOGO_HISTORICO_PROMPTS_OPTIMIZADOS.md` (**vault vivo**, para que Syncthing lo propague a CT106; el espejo de trabajo se actualiza solo a las 03:35).
-- Si el catálogo faltara **en el vault vivo**: `bash SCRIPTS/vault_pull_ct106.sh` (trae de CT106). `vault_mirror.sh` solo si faltara en `<workspace>/memory-bank`, porque sincroniza **desde** el vault vivo **hacia** el espejo. Nunca inventes un catálogo vacío.
+- **Archivado real**: anexar a `~/.local/share/floydia/memory-bank/prompts/CATALOGO_HISTORICO_PROMPTS_OPTIMIZADOS.md` (**vault vivo**, para que Syncthing lo propague a <CT_VAULT>; el espejo de trabajo se actualiza solo a las 03:35).
+- Si el catálogo faltara **en el vault vivo**: `bash SCRIPTS/vault_pull_remote.sh` (trae de <CT_VAULT>). `vault_mirror.sh` solo si faltara en `<workspace>/memory-bank`, porque sincroniza **desde** el vault vivo **hacia** el espejo. Nunca inventes un catálogo vacío.
 - **Nunca simules haber archivado**: verifica con `sha256sum` y reporta la ruta relativa.
 
 ## 🧪 8. COMPATIBILIDAD MULTI-AGENTE (TRINIDAD CANÓNICA)
@@ -229,7 +229,7 @@ Disparadores (**doble condición**: nombra el skill **y** no trae carga a optimi
 Protocolo mínimo (no requiere elegir modo):
 1. **Inventario**: `ls -R` del directorio del skill + `wc -l` + `.bak-*` presentes.
 2. **Regresión**: `diff SKILL.md.bak-* SKILL.md` → qué se perdió en cada refactor.
-3. **SSOT vivo**: verificar que cada ruta de §3 **existe** (HP15 y CT106). Ruta fantasma = defecto bloqueante.
+3. **SSOT vivo**: verificar que cada ruta de §3 **existe** ($PRIMARY_HOST y <CT_VAULT>). Ruta fantasma = defecto bloqueante.
 4. **Superficie**: ¿la opción que el usuario echa en falta aparece como **entrada de menú** o solo enterrada en prosa? Enterrada ⇒ defecto de UX.
 5. **Entrega (Turno 1 = SOLO LECTURA)**: matriz de defectos con severidad + diff propuesto. **No** se aplica el parche ni se ejecuta `sync_skills_multiagent.sh --fix` sin confirmación explícita del operador; con confirmación, se aplica, se verifica con `sha256sum` y se reporta el sync.
 

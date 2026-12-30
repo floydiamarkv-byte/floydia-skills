@@ -4,14 +4,14 @@
 
 Script de telemetría y diagnóstico 100% no invasivo y de solo lectura.
 Audita en paralelo:
-1. HP15 Local: CPU, RAM, ZRAM, PSI (Pressure Stall), I/O, Load Average, Sockets y Procesos.
+1. $PRIMARY_HOST Local: CPU, RAM, ZRAM, PSI (Pressure Stall), I/O, Load Average, Sockets y Procesos.
 2. Nodos Remotos (TCP Probes con timeout de 1.5s):
-   - MikroTik Gateway (192.168.1.1:80)
-   - HP45 Réplica (hp45:22, DHCP vía /etc/hosts)
-   - Proxmox PVE (192.168.1.220:8006)
-   - CT114 Playwright WS (192.168.1.238:3000)
-   - CT114 FlareSolverr (192.168.1.238:8191)
-   - CT106 Syncthing Vault (192.168.1.232:8384)
+   - MikroTik Gateway ($ROUTER_HOST:80)
+   - $SECONDARY_HOST Réplica ($SECONDARY_HOST:22, DHCP vía /etc/hosts)
+   - Proxmox PVE ($PVE_HOST:8006)
+   - <CT_QA> Playwright WS ($CT_QA_HOST:3000)
+   - <CT_QA> FlareSolverr ($CT_QA_HOST:8191)
+   - <CT_VAULT> Syncthing Vault ($CT_VAULT_HOST:8384)
 3. DNS & Latencia de APIs de IA (Google AI, Anthropic, OpenRouter).
 4. Servidores MCP y Token Budget del Memory Bank.
 
@@ -130,7 +130,7 @@ def get_active_mcps():
 
 def get_token_budget():
     """Verifica el tamaño de activeContext.md."""
-    ctx_path = "/home/tec/Dropbox/ANTIGRAVITY_PROJECTS/memory-bank/core/activeContext.md"
+    ctx_path = "$WORKSPACE_ROOT/memory-bank/core/activeContext.md"
     if os.path.exists(ctx_path):
         try:
             with open(ctx_path, "r", encoding="utf-8") as f:
@@ -153,12 +153,12 @@ def run_full_probe():
     
     # 1. Nodos de infraestructura
     infra_targets = {
-        "MikroTik Gateway": ("192.168.1.1", 80),
-        "HP45": ("hp45", 22),
-        "Proxmox PVE": ("192.168.1.220", 8006),
-        "CT114 Playwright WS": ("192.168.1.238", 3000),
-        "CT114 FlareSolverr": ("192.168.1.238", 8191),
-        "CT106 Syncthing Vault": ("192.168.1.232", 8384),
+        "MikroTik Gateway": ("$ROUTER_HOST", 80),
+        "$SECONDARY_HOST": ("$SECONDARY_HOST", 22),
+        "Proxmox PVE": ("$PVE_HOST", 8006),
+        "<CT_QA> Playwright WS": ("$CT_QA_HOST", 3000),
+        "<CT_QA> FlareSolverr": ("$CT_QA_HOST", 8191),
+        "<CT_VAULT> Syncthing Vault": ("$CT_VAULT_HOST", 8384),
     }
     
     network_results = {}
@@ -182,7 +182,7 @@ def run_full_probe():
     # 3. Métricas locales
     probe_data = {
         "timestamp_utc": timestamp,
-        "host": "HP15",
+        "host": "$PRIMARY_HOST",
         "user": "tec",
         "cpu_and_load": get_load_and_cpu(),
         "memory": get_memory_info(),
@@ -226,7 +226,7 @@ def format_markdown_report(data: dict) -> str:
 
     # CPU & RAM
     cpu = data.get("cpu_and_load", {})
-    lines.append(f"\n## 💻 Recursos Locales HP15")
+    lines.append(f"\n## 💻 Recursos Locales $PRIMARY_HOST")
     lines.append(f"- **CPU Cores**: {cpu.get('cpu_cores')} | **Load 1m**: {cpu.get('load_1m')} (Load/Core: {cpu.get('load_per_core_1m')})")
     
     mem = data.get("memory", {})

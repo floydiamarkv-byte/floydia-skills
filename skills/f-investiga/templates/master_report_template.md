@@ -18,7 +18,7 @@ Usa esta plantilla al compilar `06_informe_final.md` durante la Fase 6 del skill
 ## 🎯 2. Pregunta Central y Alcance
 - **Pregunta Raíz**: <PREGUNTA_CENTRAL>
 - **Límites de la Investigación**: <ALCANCE_Y_FRONTERAS>
-- **Metodología y Canales**: Gemini Grounding, LAST30DAYS (comunidades), Playwright en Proxmox CT114, NotebookLM y Perplexity Deep Research.
+- **Metodología y Canales**: Gemini Grounding, LAST30DAYS (comunidades), Playwright en Proxmox <CT_QA>, NotebookLM y Perplexity Deep Research.
 
 ---
 

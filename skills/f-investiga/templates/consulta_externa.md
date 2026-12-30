@@ -30,7 +30,7 @@ cierra con verificación cruzada.
 
 HERRAMIENTAS VERIFICADAS EN RUNTIME (no las pongas en duda; úsalas de referencia):
 - crawl4ai MCP: funciona
-- Playwright remoto 192.168.1.238:3000 y FlareSolverr :8191: alcanzables
+- Playwright remoto $CT_QA_HOST:3000 y FlareSolverr :8191: alcanzables
 - Chromium 154 local: instalado
 - SIN API KEY funcionan: HN Algolia, OpenRouter /models (460 modelos),
   LMArena dataset en HuggingFace (22 subsets, diario, CC-BY-4.0), OpenAlex,

@@ -55,7 +55,7 @@ Tu objetivo exclusivo es **analizar la telemetría en vivo del ecosistema FloydI
 Genera tu informe de diagnóstico respondiendo con la siguiente estructura:
 
 1. **Estado General del Ecosistema**: Veredicto de salud (🟢 Sano | 🟡 Degradado | 🔴 Crítico).
-2. **Análisis de Nodos de Red & Proxmox**: Evaluación de latencias TCP (CT114 Playwright, CT106 Vault, MikroTik).
+2. **Análisis de Nodos de Red & Proxmox**: Evaluación de latencias TCP (<CT_QA> Playwright, <CT_VAULT> Vault, MikroTik).
 3. **Análisis de Recursos Locales**: Evaluación de CPU load, RAM disponible, ZRAM y métricas PSI.
 4. **Top 3 Riesgos o Cuellos de Botella Detectados**: Detallando síntoma, causa raíz probable e impacto.
 5. **Hipótesis Técnicas**: Aspectos que requieren verificación adicional.

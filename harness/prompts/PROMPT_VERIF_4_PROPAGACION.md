@@ -24,7 +24,7 @@ ssh <USUARIO>@<HOST> 'curl -s --max-time 5 http://127.0.0.1:8088/health'
 ssh <USUARIO>@<HOST> 'cp -v <ruta> <ruta>.bak-$(date +%Y%m%d-%H%M%S)'
 
 # 3. Propagación con creación de directorios
-bash SCRIPTS/sync_models_hp45.sh <HOST> <USUARIO>
+bash SCRIPTS/sync_models_secondary.sh <HOST> <USUARIO>
 
 # 4. Checksums uno por uno (local vs remoto)
 for f in <rutas>; do L=$(md5sum ~/$f | cut -d' ' -f1); R=$(ssh <USUARIO>@<HOST> "md5sum ~/$f | cut -d' ' -f1"); [ "$L" = "$R" ] && echo "OK $f" || echo "DIFF $f"; done
@@ -75,5 +75,5 @@ Cierra con `PROPAGADO` o `NO PROPAGADO` + el check que lo tumba, y la ruta exact
 - **R14 Contexto es presupuesto.** ≤ 2 MCP y ≤ 2 skills cargados por tarea.
 - **R15 Circuit breaker.** Tope de coste/tokens por tarea: al alcanzarlo se **para y reporta**, no se reintenta en bucle.
 
-Raíz: `<PROYECTO>` (`/home/tec/Dropbox/ANTIGRAVITY_PROJECTS`). Idioma de salida: español, telegráfico.
+Raíz: `<PROYECTO>` (`$WORKSPACE_ROOT`). Idioma de salida: español, telegráfico.
 

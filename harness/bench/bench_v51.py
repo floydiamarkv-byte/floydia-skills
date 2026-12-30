@@ -36,7 +36,7 @@ GO_HEADERS = {
     "Authorization": "Bearer " + GO_KEY,
     "Content-Type": "application/json",
     "User-Agent": "opencode/1.4.9 (linux x64)",
-    "x-opencode-session": "hp15-v51-bench",
+    "x-opencode-session": "$PRIMARY_HOST-v51-bench",
 }
 
 # ── presupuesto / circuito ────────────────────────────────────────────────
@@ -59,7 +59,7 @@ HERO_TOKENS = {
 }
 
 CLS_HTML = """<!doctype html><html lang="es"><head><meta charset="utf-8">
-<title>Taller Kuamikiachi</title>
+<title>Taller client-example</title>
 <link rel="preload" href="/fonts/inter.woff2" as="font" crossorigin>
 <style>@font-face{font-family:Inter;src:url(/fonts/inter.woff2) format("woff2")}
 body{font-family:Inter,sans-serif;margin:0}.hero{display:grid;gap:1rem}</style></head>
@@ -71,9 +71,9 @@ body{font-family:Inter,sans-serif;margin:0}.hero{display:grid;gap:1rem}</style><
 <img src="/img/logo-cliente.svg" alt="Logo"></section></body></html>"""
 
 AUDIT_HTML = """<!doctype html><html lang="es"><head><meta charset="utf-8">
-<title>Servicio de frenos ABS en Caracas | Taller Kuamikiachi</title>
+<title>Servicio de frenos ABS en Caracas | Taller client-example</title>
 <meta name="description" content="Servicio de frenos ABS en Caracas con diagnóstico computarizado, repuestos originales y garantía de 90 días. Agenda hoy mismo tu cita.">
-<link rel="canonical" href="https://kuamikiachi.example/frenos-abs">
+<link rel="canonical" href="https://client-example.example/frenos-abs">
 <meta name="robots" content="noindex,follow">
 <meta property="og:title" content="Frenos ABS">
 </head><body>
@@ -83,7 +83,7 @@ AUDIT_HTML = """<!doctype html><html lang="es"><head><meta charset="utf-8">
 <img src="/img/frenos.jpg">
 <p>Texto de relleno.</p>
 <a href="/contacto">Contacto</a>
-<a href="https://kuamikiachi.example/contacto">Contacto</a>
+<a href="https://client-example.example/contacto">Contacto</a>
 <h1>Segundo H1 innecesario</h1>
 </body></html>"""
 
@@ -125,11 +125,11 @@ AUDIT_GOLD = {
 }
 
 PAGE_METRICS = {
-    "https://kuamikiachi.example/": 1874,
-    "https://kuamikiachi.example/frenos-abs": 2210,
-    "https://kuamikiachi.example/contacto": 1650,
-    "https://kuamikiachi.example/blog/": 1990,
-    "https://kuamikiachi.example/tienda/": 2400,
+    "https://client-example.example/": 1874,
+    "https://client-example.example/frenos-abs": 2210,
+    "https://client-example.example/contacto": 1650,
+    "https://client-example.example/blog/": 1990,
+    "https://client-example.example/tienda/": 2400,
 }
 SUM_LCP = sum(PAGE_METRICS.values())
 
@@ -377,8 +377,8 @@ TASKS = [
         "max_tokens": 1200,
         "prompt": ("Devuelve un único bloque JSON-LD (sin HTML alrededor) con @graph que contenga un Product "
                    "y un BreadcrumbList para: nombre 'Kit de frenos ABS', sku KUA-ABS-01, precio 19.99 USD, "
-                   "disponibilidad InStock, marca 'Kuamikiachi'. Breadcrumb: Inicio > Frenos > Kit ABS, con "
-                   "positions 1..3 y item como URL absoluta https://kuamikiachi.example/..."),
+                   "disponibilidad InStock, marca 'client-example'. Breadcrumb: Inicio > Frenos > Kit ABS, con "
+                   "positions 1..3 y item como URL absoluta https://client-example.example/..."),
         "grader": lambda r: g_schema(r["text"]),
     },
     {

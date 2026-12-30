@@ -23,7 +23,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
-WORKSPACE = "/home/tec/Dropbox/ANTIGRAVITY_PROJECTS"
+WORKSPACE = os.environ.get("WORKSPACE_ROOT", ".")
 SKILLS_SOURCE = os.path.join(WORKSPACE, ".agents/skills")
 OPENCODE_SKILLS = os.path.expanduser("~/.opencode/skills")
 HERMES_SKILLS = os.path.expanduser("~/.hermes/skills")
@@ -222,7 +222,7 @@ def run_full_audit() -> dict:
 
     audit = {
         "timestamp_utc": timestamp,
-        "host": "HP15",
+        "host": "$PRIMARY_HOST",
         "analyzer_version": "1.0.0",
         "sections": {
             "agent_processes": check_agent_processes(),

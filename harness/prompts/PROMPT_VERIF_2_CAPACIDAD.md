@@ -68,5 +68,5 @@ Si el harness tiene el escáner: `python3 SCRIPTS/harness_api_scan.py --canary`.
 - **R14 Contexto es presupuesto.** ≤ 2 MCP y ≤ 2 skills cargados por tarea.
 - **R15 Circuit breaker.** Tope de coste/tokens por tarea: al alcanzarlo se **para y reporta**, no se reintenta en bucle.
 
-Raíz: `<PROYECTO>` (`/home/tec/Dropbox/ANTIGRAVITY_PROJECTS`). Idioma de salida: español, telegráfico.
+Raíz: `<PROYECTO>` (`$WORKSPACE_ROOT`). Idioma de salida: español, telegráfico.
 

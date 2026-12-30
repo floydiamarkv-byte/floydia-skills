@@ -273,7 +273,7 @@ F4 · Auxiliares de verdad — verifica que cada slot apunta a un modelo que res
 
 F5 · Memoria y recall — `python3 scratch/harness_v51/recall_test.py` (espera 10/10 en ambos modos).
     Comprueba que `memory-bank/core/techContext.md` contiene los hechos que solo viven ahí
-    (no en el chat): HP45, 4 cuentas/33 RPM, factor 0.6, kimi 410, routing actual.
+    (no en el chat): $SECONDARY_HOST, 4 cuentas/33 RPM, factor 0.6, kimi 410, routing actual.
 
 F6 · Certificación de una llamada — `python3 SCRIPTS/harness_full_audit.py --run --fast`
     (≈25 s). Debe devolver VEREDICTO VERDE y dejar `scratch/harness_v51/FULL_AUDIT.md`.

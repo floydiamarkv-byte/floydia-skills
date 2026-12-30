@@ -25,7 +25,7 @@ ENV = load_env()
 GO_URL = "https://opencode.ai/inference/go/openai/v1/chat/completions"
 NIM_URL = "http://127.0.0.1:8088/v1/chat/completions"
 GO_H = {"Authorization": "Bearer " + ENV["C7_OPENCODE_GO"], "Content-Type": "application/json",
-        "User-Agent": "opencode/1.4.9 (linux x64)", "x-opencode-session": "hp15-f1"}
+        "User-Agent": "opencode/1.4.9 (linux x64)", "x-opencode-session": "$PRIMARY_HOST-f1"}
 
 # (source, id, ¿declara visión?)
 TARGETS = [
@@ -91,7 +91,7 @@ def probe(source, model, vision_expected=True):
     rec = {"id": model, "source": source, "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
 
     r = call(source, model, [{"role": "user", "content":
-             "Llama a las TRES herramientas para https://kuamikiachi.example/ (title, h1 y status) en este turno."}], TOOLS)
+             "Llama a las TRES herramientas para https://client-example.example/ (title, h1 y status) en este turno."}], TOOLS)
     m = msg_of(r)
     calls = m.get("tool_calls") or []
     ok_calls = 0

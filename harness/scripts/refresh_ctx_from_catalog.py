@@ -23,7 +23,7 @@ def main() -> int:
     dry = "--dry-run" in sys.argv
     env = load_env()
     H = {"Authorization": "Bearer " + env["C7_OPENCODE_GO"], "User-Agent": "opencode/1.4.9 (linux x64)",
-         "x-opencode-session": "hp15-ctx"}
+         "x-opencode-session": "$PRIMARY_HOST-ctx"}
     with urllib.request.urlopen(urllib.request.Request(
             "https://opencode.ai/inference/go/openai/v1/models", headers=H), timeout=30) as r:
         go = {m["id"]: (m.get("limit") or {}).get("context") for m in json.load(r)["data"]}

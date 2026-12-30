@@ -181,7 +181,7 @@ Responde en español, tablas preferidas. Marca como NO VERIFICADO lo que no teng
 
 **Precedente de medición propia que corrige al ranking externo** (batería propia `bench_battery.py`, 2026-10-04, `reps=2`, **provisional** — n=2 no decide): `deepseek-reasoner` **90/100** (~1,6 s) · `nemotron-super` 78/100 (~1,3 s) · `kimi-k3` 75/100 (2–14 s), con McNemar pareado `deepseek` 3 discordantes / `kimi` 0. → **Regla de oro: el ranking externo NUNCA compensa un fallo propio; la medición propia pesa ≥55 % del score.**
 
-**Persistencia del poll**: 7 respuestas externas en `/home/tec/Descargas/ww/` + enjambre propio; consenso 6/7 en la cabecera de la semilla 2026-10-12 (mayoría Kimi, hoy irrelevante por EOL) y disidente `duck.ai` (Super#2).
+**Persistencia del poll**: 7 respuestas externas en `$HOME/Descargas/ww/` + enjambre propio; consenso 6/7 en la cabecera de la semilla 2026-10-12 (mayoría Kimi, hoy irrelevante por EOL) y disidente `duck.ai` (Super#2).
 
 ### 6.4 Mandato de Cobertura de APIs en Auditorías (Lección Inmutable 2026-10-19)
 En toda auditoría de APIs, benchmarking o redefinición del arnés (`f-harness`, `scan_apis_*`, `eval_*`):

@@ -26,7 +26,7 @@ Al activarse el skill, el agente DEBE ejecutar estos pasos en orden:
 
 ### Paso 1 — Leer estado actual (verificación, no asunción)
 ```bash
-cat /home/tec/Dropbox/ANTIGRAVITY_PROJECTS/SCRIPTS/harness_mode.json
+cat $WORKSPACE_ROOT/SCRIPTS/harness_mode.json
 ```
 (extraer `mode` y `mode_name`; si no existe, asumir modo 2 = default)
 
@@ -68,13 +68,13 @@ Usar la herramienta de pregunta interactiva (`ask_user_question`) con las opcion
 ### Paso 4 — Aplicar la conmutación
 Si elige 1–6, ejecutar:
 ```bash
-bash /home/tec/Dropbox/ANTIGRAVITY_PROJECTS/SCRIPTS/harness_mode.sh <N> < /dev/null
+bash $WORKSPACE_ROOT/SCRIPTS/harness_mode.sh <N> < /dev/null
 ```
 
 ### Paso 5 — Verificación por evidencia (Protocolo v28)
 Nunca afirmar el cambio sin confirmarlo:
 ```bash
-cat /home/tec/Dropbox/ANTIGRAVITY_PROJECTS/SCRIPTS/harness_mode.json
+cat $WORKSPACE_ROOT/SCRIPTS/harness_mode.json
 ```
 Presentar al usuario el resultado: modo nuevo, `mode_name` y `updated_at` literales del JSON.
 

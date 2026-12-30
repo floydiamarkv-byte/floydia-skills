@@ -274,7 +274,7 @@ def run_full_analysis() -> dict:
 
     results = {
         "timestamp_utc": timestamp,
-        "host": "HP15",
+        "host": "$PRIMARY_HOST",
         "analyzer_version": "1.0.0",
         "categories": {
             "kernel_errors": analyze_dmesg_errors(),
@@ -304,7 +304,7 @@ def format_markdown(data: dict) -> str:
     gs = data.get("global_status", "OK")
     icon = "🔴" if gs == "CRITICAL" else "🟡" if gs == "WARNING" else "🟢"
 
-    lines.append(f"# 🔍 DIAGNÓSTICO DE CUELLOS DE BOTELLA — HP15")
+    lines.append(f"# 🔍 DIAGNÓSTICO DE CUELLOS DE BOTELLA — $PRIMARY_HOST")
     lines.append(f"**Timestamp UTC**: `{data.get('timestamp_utc')}` | **Estado Global**: {icon} **{gs}**\n")
 
     lines.append("## Resumen por Categoría\n")

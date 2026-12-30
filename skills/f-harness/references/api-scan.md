@@ -159,7 +159,7 @@ python3 SCRIPTS/render_api_reports.py                  # re-renderiza CSV+MD des
 ```
 - Solo lectura. Ninguna escritura en WordPress/cPanel/Proxmox/bots.
 - Clasificación de fallos: `401/403` → credencial rechazada · `402` → sin saldo · `404` → el MODELO no existe (la credencial puede estar bien) · `429` → rate limit (no es fallo de credencial) · timeout → el motor no completa · vacío → 200 sin contenido útil.
-- **Casos que NO son fallo de credencial**: `api.modal.com` responde pero no expone `/v1/models` (la capacidad depende del endpoint del deployment) · Jackett no está en CT114:9117 (responde 400, no es Jackett) · Jellyfin no aparece en la LAN en 8096.
+- **Casos que NO son fallo de credencial**: `api.modal.com` responde pero no expone `/v1/models` (la capacidad depende del endpoint del deployment) · Jackett no está en <CT_QA>:9117 (responde 400, no es Jackett) · Jellyfin no aparece en la LAN en 8096.
 - **Dominios NXDOMAIN confirmados (14 vars huérfanas)**: `api.ollama.ai`, `api.apinex.ai`, `api.airforce.ai`, `api.justworker.ai`, `api.kktoken.ai`, `api.nararouter.ai`, `api.tabitoken.ai` → reportar como *candidatos a purga*; **no purgar sin aprobación del operador** (el `.env` es SSOT).
 - **Proxmox**: `Authorization: PVEAPIToken=<token_id>=<clave>` **y** `-k` (certificado autofirmado).
 - **DSH siempre por el proxy**: nunca directo a `integrate.api.nvidia.com`. Verificar antes: `curl -s http://127.0.0.1:8088/health`. SSOT: `SCRIPTS/dsh-settings.yaml` con `baseURL: http://127.0.0.1:8088/v1`.
@@ -334,7 +334,7 @@ bash SCRIPTS/sync_models_all.sh && python3 SCRIPTS/test_ssot_sync.py
 
 ## 🛑 9. Anti-patrones de cierre (prohibido)
 
-Entregar un plan en vez del código · un esbozo en vez de `harness_api_scan.py` funcional · `[PLACEHOLDER]` en vez del valor de un motor · "debería funcionar" en vez de exit 0 + sha256 · un ranking de una sola fuente presentado como verdad · un score único que mezcle Elo con exactitud · una cadena aplicada sin confirmación humana · editar `memory-bank/core/lessons-learned.md` (autoridad exclusiva del compactador de CT106) · parsear el `.env` con `split("=", 1)` · presentar `Kimi K3` como motor válido (EOL desde 2026-10-15).
+Entregar un plan en vez del código · un esbozo en vez de `harness_api_scan.py` funcional · `[PLACEHOLDER]` en vez del valor de un motor · "debería funcionar" en vez de exit 0 + sha256 · un ranking de una sola fuente presentado como verdad · un score único que mezcle Elo con exactitud · una cadena aplicada sin confirmación humana · editar `memory-bank/core/lessons-learned.md` (autoridad exclusiva del compactador de <CT_VAULT>) · parsear el `.env` con `split("=", 1)` · presentar `Kimi K3` como motor válido (EOL desde 2026-10-15).
 
 ---
 

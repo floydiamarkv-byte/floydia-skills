@@ -2,7 +2,7 @@
 name: f-swarm-research
 description: "Orquestador de investigacion en enjambre: audita herramientas disponibles, reparte la investigacion en canales paralelos con contratos JSON, verifica cada cita y cierra con consenso y vacios. Usar para COBERTURA multi-fuente o segunda opinion ('enjambre de investigacion', 'investiga en paralelo', 'quiero N opiniones', 'dame el consenso de', 'compara motores'). NO usar para preguntas de respuesta unica: esa es f-investiga. Consulta externa a ChatGPT/Claude con humano en el bucle."
 license: MIT
-compatibility: "Linux/MX Linux, Python 3.12+. Usa OpenRouter :free (sin saldo), MCP crawl4ai, Playwright CT114. Coste de inferencia $0.00. No requiere GPU."
+compatibility: "Linux/MX Linux, Python 3.12+. Usa OpenRouter :free (sin saldo), MCP crawl4ai, Playwright <CT_QA>. Coste de inferencia $0.00. No requiere GPU."
 allowed-tools: Bash, Read, Write, Edit, Glob, Grep
 metadata:
   version: "1.0.0"
@@ -193,7 +193,7 @@ Verificado 2026-09-28: **funciona sin saldo** (el free tier es del endpoint, no 
 
 > [!IMPORTANT]
 > **Directiva de Inyección Exclusiva para Gemini (SSOT Ecosistema)**:
-> Cuando generes un prompt de consulta externa **específicamente dirigido a Gemini** (`gemini.google.com` / Gemini Chat), **DEBES** inyectar obligatoriamente el bloque de contexto de arquitectura de entorno (Base de Verdad en Google NotebookLM [41 cuadernos / 1,724 fuentes] + Bóveda Obsidian Memory Bank [CT106/wikilinks]), según la sección `## ♊ CONSULTA EXTERNA DIRIGIDA A GEMINI` en `templates/consulta_externa.md`.
+> Cuando generes un prompt de consulta externa **específicamente dirigido a Gemini** (`gemini.google.com` / Gemini Chat), **DEBES** inyectar obligatoriamente el bloque de contexto de arquitectura de entorno (Base de Verdad en Google NotebookLM [41 cuadernos / 1,724 fuentes] + Bóveda Obsidian Memory Bank [<CT_VAULT>/wikilinks]), según la sección `## ♊ CONSULTA EXTERNA DIRIGIDA A GEMINI` en `templates/consulta_externa.md`.
 > **Condición estricta**: Si la consulta se genera para ChatGPT, Claude, Grok o Perplexity, **PROHIBIDO** incluir este bloque de contexto de NotebookLM/Obsidian (mantener la consulta técnica pura o adversarial sin exponer la topología interna).
 
 Coste $0 · Riesgo de baneo cero. Copia el prompt y pídele al usuario que lo ejecute.

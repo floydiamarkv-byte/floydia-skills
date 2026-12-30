@@ -26,7 +26,7 @@ CORPUS = [PROJ / "memory-bank", PROJ / "SCRIPTS", PROJ / ".agents/skills", PROJ 
 
 # (pregunta, patrón de búsqueda, respuesta exacta esperada, fichero que la contiene)
 CASES = [
-    ("¿Qué IP tiene HP45?", "192.168.1.10", "192.168.1.10", "extra"),
+    ("¿Qué IP tiene $SECONDARY_HOST?", "$LAN_HOST", "$LAN_HOST", "extra"),
     ("¿Cuántas cuentas NIM usa el proxy?", "rpm_per_account", "4", "health"),
     ("¿Cuál es el factor de allowance de deepseek-v4.1-flash?", "deepseek-v4.1-flash.*factor|factor.*deepseek-v4.1-flash", "0.6", "billing"),
     ("¿Cuántas peticiones por minuto admite cada cuenta NIM?", "rpm_per_account", "33", "health"),

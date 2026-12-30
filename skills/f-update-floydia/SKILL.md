@@ -6,7 +6,7 @@ version: 5.2.0
 
 # Skill: Suite de Actualización & Disaster Recovery (`f-update-floydia` v5.2)
 
-> **Propósito**: Proveer un pipeline determinista y verificable para el mantenimiento integral del ecosistema FloydIA (Host HP15, Proxmox CT106/CT114, MikroTik y Réplica HP45), indexación semántica de activos visuales y regeneración de `CODEX_FLOYDIA.md`.
+> **Propósito**: Proveer un pipeline determinista y verificable para el mantenimiento integral del ecosistema FloydIA (Host $PRIMARY_HOST, Proxmox <CT_VAULT>/<CT_QA>, MikroTik y Réplica $SECONDARY_HOST), indexación semántica de activos visuales y regeneración de `CODEX_FLOYDIA.md`.
 
 ---
 
@@ -81,7 +81,7 @@ graph TD
     F6 --> F7["Fase 7: Sincronización Multi-Agente"]
 ```
 
-1. **Fase 0 (Preflight)**: Introspección de Host HP15, permisos `chmod 600` en `/home/tec/.secrets/antigravity.env`, conectividad LAN (CT106, CT114, MikroTik).
+1. **Fase 0 (Preflight)**: Introspección de Host $PRIMARY_HOST, permisos `chmod 600` en `$HOME/.secrets/antigravity.env`, conectividad LAN (<CT_VAULT>, <CT_QA>, MikroTik).
 2. **Fase 1 (Control)**: Lock exclusivo `fcntl.flock` sobre `/tmp/update_floydia.lock` y logging JSONL.
 3. **Fase 2 (Sistema & Agentes)**: Mirrorlist HTTPS, `checkupdates`, `yay -Syu --noconfirm` (solo con `--yes`), Flatpaks, `fwupdmgr` y auditoría de agentes NPM (`@deepseek-ai/dsh`, `opencode-ai`).
 4. **Fase 3 (Memoria)**: `memory_compactor.py`, `boot_budget_check.py` (`activeContext.md` ≤ 400 tokens) y escaneo de `.sync-conflict` (prohibido borrarlos en automático).
@@ -97,9 +97,9 @@ graph TD
 
 1. **Zero-Leak**: Toda credencial se enmascara `[REDACTED]`.
 2. **Non-Destructive**: Comandos destructivos requieren `--yes`.
-3. **Permisos de Secretos**: Si `antigravity.env` != 600 ➔ ejecutar `chmod 600 /home/tec/.secrets/antigravity.env`.
+3. **Permisos de Secretos**: Si `antigravity.env` != 600 ➔ ejecutar `chmod 600 $HOME/.secrets/antigravity.env`.
 4. **Token Budget Excedido**: Si `activeContext.md` > 400 tokens ➔ ejecutar `python3 SCRIPTS/boot_budget_check.py --fix`.
-5. **Configuración DSH**: Si `dsh --profile web --dump-config` falla ➔ verificar `~/.dsh/profiles/web/cordis.patch.yml` contra la plantilla en `SCRIPTS/setup_dsh_hp45.sh`.
+5. **Configuración DSH**: Si `dsh --profile web --dump-config` falla ➔ verificar `~/.dsh/profiles/web/cordis.patch.yml` contra la plantilla en `SCRIPTS/setup_dsh_secondary.sh`.
 
 ---
 

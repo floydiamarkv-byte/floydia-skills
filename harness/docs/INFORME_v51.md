@@ -1,6 +1,6 @@
 # HARNESS FLOYDIA v5.1 — Auditoría y rediseño dual (GO/FREE)
 
-**Fecha**: 2026-11-06 (local) / 2026-11-07T03:0xZ · **Host**: HP15 (Debian 13, sin systemd) · **Auditor**: HermesHP15
+**Fecha**: 2026-11-06 (local) / 2026-11-07T03:0xZ · **Host**: $PRIMARY_HOST (Debian 13, sin systemd) · **Auditor**: FloydIA
 **Estado**: `PROPUESTA_NO_APLICADA` — nada se ha escrito en los SSOT. Token humano pendiente.
 **Veredicto**: **AMARILLO** — el sistema está vivo y el modo FREE es realmente $0,00, pero hay 1 MCP caído, 82 nombres no conformes, 4 IDs muertos en la allowlist y tres cifras de bolsa conviviendo.
 
@@ -20,7 +20,7 @@ Ruta de evidencias: `scratch/harness_v51/out/` (JSON/JSONL crudos, hashes de fix
 | Recall@1 ≥ 9/10 | ✅ **10/10 FREE · 10/10 GO** (tras arreglar recuperación y L1) | `out/recall_test.json` |
 | 0 MCP caídos del SSOT | ✅ **0** (crawl4ai deshabilitado 2026-11-07) | `hermes mcp list` → `✗ disabled` |
 | 0 nombres no conformes | ✅ **79/79** conformes (82 reescritos, 3 IDs muertos eliminados) | `--lint` → `{}`, exit 0 |
-| Propagación + canario golden | ✅ **HP45 sincronizado y verificado** (3 md5 iguales, canario `CANARY-OK`) | §Aplicado-2 |
+| Propagación + canario golden | ✅ **$SECONDARY_HOST sincronizado y verificado** (3 md5 iguales, canario `CANARY-OK`) | §Aplicado-2 |
 | `suite_cotejo.json` sin deriva | ❌ **29 derivas** (25 IDs inexistentes, 4 ctx) | `out/suite_cotejo.json`, exit 2 |
 | Ninguna cifra sin traza | ✅ cada cifra de este informe apunta a un fichero de `out/` | — |
 
@@ -175,18 +175,18 @@ Estado actual por proveedor: GO **30 ids en catálogo, 22 utilizables y 7 bloque
 
 ---
 
-## 8. Propagación a HP45 y cotejo con la Suite
+## 8. Propagación a $SECONDARY_HOST y cotejo con la Suite
 
 **Preparada, no ejecutada (R9).** Cadena propuesta:
 
 ```
 ~/.config/opencode/opencode.jsonc (catálogo)
   → sync_models_all.sh → XDG opencode · DSH profiles · plantilla SCRIPTS/dsh-settings.yaml · Hermes config
-  → sync_models_hp45.sh → scp/rsync a operador@example.com
+  → sync_models_secondary.sh → scp/rsync a operador@example.com
   → dsh_proxy_daemon.sh restart (ambas) → Suite 2.0 recarga
 ```
 
-**Corrección al mapa del prompt:** `~/.dsh/settings.yaml` **no existe** en HP15; sólo hay `settings.yaml.bak-*`. El consumidor real es `~/.dsh/profiles/*/cordis.patch.yml` + la plantilla `SCRIPTS/dsh-settings.yaml` (que `sync_dsh_mcps.py` reescribe). Propagar al fichero fantasma no haría nada.
+**Corrección al mapa del prompt:** `~/.dsh/settings.yaml` **no existe** en $PRIMARY_HOST; sólo hay `settings.yaml.bak-*`. El consumidor real es `~/.dsh/profiles/*/cordis.patch.yml` + la plantilla `SCRIPTS/dsh-settings.yaml` (que `sync_dsh_mcps.py` reescribe). Propagar al fichero fantasma no haría nada.
 
 Cotejo con la Suite 2.0: `suite_cotejo.py` compara los 141 modelos declarados en `FLOYDIA/PUBLIC_REPOS/floydia-suite-desktop/modules/tab_radar.py` contra los catálogos vivos → **29 derivas** (25 IDs inexistentes, 4 contextos distintos), `exit 2`, 105 modelos de proveedor directo (Google/NVIDIA) quedan `NO VERIFICADO` porque su catálogo no está en la sonda. Ejemplos: `minimax/minimax-m3:free`, `nvidia/nemotron-3-super-120b-a12b:free`, `z-ai/glm-5.2:free`, `poolside/laguna-s-2.1:free`, `thinkingmachines/inkling:free`; y `google/gemma-4-26b-a4b-it:free` declarado con 128k cuando el catálogo dice 262 144. Artefacto: `out/suite_cotejo.json`.
 
@@ -243,7 +243,7 @@ Coste humano por entregable aceptado: no medido (requiere sesiones reales, no ba
 
 **AMARILLO.** El modo FREE es $0,00 verificable, la prueba negativa pasa y las 8 tareas se completan en ambos modos con routing corregido. Bloquean el verde: (a) las tres cifras de bolsa y la allowlist podrida, (b) `crawl4ai` caído, (c) 82 nombres no conformes, (d) Recall@1 6/10.
 
-**Siguiente acción (una sola):** aplicar el token para (1) purgar 1320/170 → 60 $, (2) regenerar `providers/c7_allowlist.yaml` desde el registro, (3) corregir los 6 puntos de la skill `f-harness` y los auxiliares de pago de Hermes. Eso convierte H-04, H-05, H-09 y H-12 en cerrados sin tocar routing ni HP45.
+**Siguiente acción (una sola):** aplicar el token para (1) purgar 1320/170 → 60 $, (2) regenerar `providers/c7_allowlist.yaml` desde el registro, (3) corregir los 6 puntos de la skill `f-harness` y los auxiliares de pago de Hermes. Eso convierte H-04, H-05, H-09 y H-12 en cerrados sin tocar routing ni $SECONDARY_HOST.
 
 ---
 
@@ -304,9 +304,9 @@ Todo con backup `.bak-<ts>` junto al fichero. `opencode.jsonc` **no se tocó** (
 | A9 | 12 slots `auxiliary.*` → DeepSeek (ver A13: el reparto final es Pro donde decide, GLM flash donde solo formatea); `vision` en `diffusiongemma` | `hermes config get auxiliary.*` |
 | A10 | `apply_model_names.py --apply`: **82 nombres** `[ESTADO][CTX][MODO]`, 9 `limit.context` purgados al valor del catálogo, 3 bloques con ID inexistente eliminados (79 modelos) | `--lint` → `{}` exit 0 · JSONC válido |
 | A11 | `small_model` → `nim_local/deepseek-ai/deepseek-v4.1-flash` (era Nemotron nano-omni) | `json.load` del JSONC |
-| A12 | **HP45**: backup remoto `.bak-20261107-000229`, `sync_models_hp45.sh` (4 archivos), verificación | 3 md5 idénticos local↔remoto · canario `deepseek-v4.1-flash` → `CANARY-OK` · proxy `ok`, 4 cuentas |
+| A12 | **$SECONDARY_HOST**: backup remoto `.bak-20261107-000229`, `sync_models_secondary.sh` (4 archivos), verificación | 3 md5 idénticos local↔remoto · canario `deepseek-v4.1-flash` → `CANARY-OK` · proxy `ok`, 4 cuentas |
 
-## Preflight de HP45 (lo que un checksum no cubre)
+## Preflight de $SECONDARY_HOST (lo que un checksum no cubre)
 
 | Check | Resultado |
 |---|---|
@@ -317,7 +317,7 @@ Todo con backup `.bak-<ts>` junto al fichero. `opencode.jsonc` **no se tocó** (
 | Checksums | `.config/opencode/opencode.jsonc`, `.hermes/config.yaml`, `provider_models_cache.json` → **iguales** |
 | Canario end-to-end | `deepseek-ai/deepseek-v4.1-flash` → `CANARY-OK`, 47 tokens |
 
-**Gap declarado**: `~/.dsh/settings.yaml` no existe en HP15, así que el de HP45 **no se actualizó** (queda en su versión previa). El consumidor real de DSH es `~/.dsh/profiles/*/cordis.patch.yml`; propagarlo exige decidir antes cuál es el SSOT de DSH.
+**Gap declarado**: `~/.dsh/settings.yaml` no existe en $PRIMARY_HOST, así que el de $SECONDARY_HOST **no se actualizó** (queda en su versión previa). El consumidor real de DSH es `~/.dsh/profiles/*/cordis.patch.yml`; propagarlo exige decidir antes cuál es el SSOT de DSH.
 
 ## A13 — Por qué los auxiliares NO quedaron todos en DeepSeek flash
 

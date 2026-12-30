@@ -1,6 +1,6 @@
 Ejecuta SOLO estos 3 comandos, en orden, sin explorar el repositorio ni escribir scripts. Tienes 3 minutos.
 
-1) python3 -c "import json,re;p='/home/tec/.config/opencode/opencode.jsonc';t=open(p).read();t='\n'.join(re.sub(r'^\s*//.*$','',l) for l in t.splitlines());d=json.loads(t);print('modelos',sum(len(v.get('models',{})) for v in d['provider'].values()));print('model',d['model']);print('small',d['small_model']);print('interrogacion',sum(1 for v in d['provider'].values() for m in v.get('models',{}).values() if '[?]' in m.get('name','')))"
+1) python3 -c "import json,re;p='$HOME/.config/opencode/opencode.jsonc';t=open(p).read();t='\n'.join(re.sub(r'^\s*//.*$','',l) for l in t.splitlines());d=json.loads(t);print('modelos',sum(len(v.get('models',{})) for v in d['provider'].values()));print('model',d['model']);print('small',d['small_model']);print('interrogacion',sum(1 for v in d['provider'].values() for m in v.get('models',{}).values() if '[?]' in m.get('name','')))"
 
 2) python3 scratch/harness_v51/model_state_registry.py --lint; echo EXIT=$?
 

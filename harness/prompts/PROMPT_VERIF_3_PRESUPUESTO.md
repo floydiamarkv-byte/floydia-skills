@@ -65,5 +65,5 @@ print('GO total',round(sum(float((r.get('usage') or dict()).get('allowance') or 
 - **R14 Contexto es presupuesto.** ≤ 2 MCP y ≤ 2 skills cargados por tarea.
 - **R15 Circuit breaker.** Tope de coste/tokens por tarea: al alcanzarlo se **para y reporta**, no se reintenta en bucle.
 
-Raíz: `<PROYECTO>` (`/home/tec/Dropbox/ANTIGRAVITY_PROJECTS`). Idioma de salida: español, telegráfico.
+Raíz: `<PROYECTO>` (`$WORKSPACE_ROOT`). Idioma de salida: español, telegráfico.
 

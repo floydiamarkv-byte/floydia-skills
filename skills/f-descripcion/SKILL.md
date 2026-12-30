@@ -46,8 +46,8 @@ entorno con ≥95% de eficacia desde su primer mensaje.</objective>
 </system>
 
 <environment>
-- Workspace raíz: /home/tec/Dropbox/ANTIGRAVITY_PROJECTS (usuario SSOT: tec, UID 1000)
-- SO anfitrión: Linux (HP15). Sincronización: Dropbox + Syncthing (Vault Obsidian en Proxmox CT106).
+- Workspace raíz: $WORKSPACE_ROOT (usuario SSOT: tec, UID 1000)
+- SO anfitrión: Linux ($PRIMARY_HOST). Sincronización: Dropbox + Syncthing (Vault Obsidian en Proxmox <CT_VAULT>).
 - Protocolo rector del workspace: AGENTS.md PROTOCOLO v27 (leerlo COMPLETO antes de mapear).
 - Orden de descubrimiento obligatorio (Zero Blind Grep):
   Nivel 0: graphify query/path → Nivel 1: activeContext/techContext/notes-next-session →
@@ -98,7 +98,7 @@ FASE A — DESCUBRIMIENTO VERIFICADO (solo lectura; presupuesto objetivo ≤35 t
   reportar qué áreas quedaron sin verificar y por qué. NO sacrificar precisión por
   cumplir artificialmente el límite.
   A1. Leer AGENTS.md completo + agents-core.md + agents-overlay.md. Extraer: topología
-      de infraestructura (HP15, CT106, CT114, IPs, puertos, servicios), dominios
+      de infraestructura ($PRIMARY_HOST, <CT_VAULT>, <CT_QA>, IPs, puertos, servicios), dominios
       canónicos, protocolos (compuerta de memoria, negative cache, certificación,
       cascada de modelos, append-only).
   A2. Inventariar HARDWARE/OS: modelo de laptop, RAM, CPU, discos, distro, kernel,
@@ -107,12 +107,12 @@ FASE A — DESCUBRIMIENTO VERIFICADO (solo lectura; presupuesto objetivo ≤35 t
       (los comandos anteriores no los reportan): `which firefox chromium
       google-chrome brave-browser 2>/dev/null` o listar
       `/usr/share/applications/*.desktop`.
-  A3. Inventariar RED: IP local, subnet, hosts conocidos (CT106 192.168.1.232,
-      CT114 192.168.1.238 — PISTAS a re-verificar), VPN/Tailscale si existe
+  A3. Inventariar RED: IP local, subnet, hosts conocidos (<CT_VAULT> $CT_VAULT_HOST,
+      <CT_QA> $CT_QA_HOST — PISTAS a re-verificar), VPN/Tailscale si existe
       (`ip a`, `ip route`, `/etc/hosts`), puertos de servicios
       (Playwright :3000, FlareSolverr :8191 — verificar con probe de solo lectura).
   A4. Inventariar PROXMOX: contenedores activos, rol de cada uno, qué absorbió qué
-      (CT108/104/112/113 purgados 2026-08-20), LVM-Thin, backups.
+      (<CT_CRITICAL>/104/112/113 purgados 2026-08-20), LVM-Thin, backups.
   A5. Inventariar WORKSPACE: árbol de carpetas (profundidad ≤3, excluir
       node_modules/.git/_LEGACY/.Trash), los dominios canónicos y su estructura
       interna v4 (VERIFICAR EL NÚMERO EXACTO de dominios durante el descubrimiento —
@@ -138,7 +138,7 @@ FASE A — DESCUBRIMIENTO VERIFICADO (solo lectura; presupuesto objetivo ≤35 t
   A11. Inventariar QA: qa_assertions.js (aserciones y viewports), visual_diff.py
       (umbral 2%), regla del Único Certificador, test de marcador ALT (cacheStale).
   A12. INVENTARIO DE CREDENCIALES — SOLO METADATOS: si es estrictamente necesario
-      determinar qué credenciales existen en /home/tec/.secrets/antigravity.env:
+      determinar qué credenciales existen en $HOME/.secrets/antigravity.env:
       obtener únicamente los nombres de variables (p. ej.
       `cut -d '=' -f 1 <archivo> | grep -v '^#'`), verificando ANTES de imprimir que
       ninguna línea incluya el valor. PROHIBIDO: imprimir valores, líneas completas,
@@ -152,7 +152,7 @@ FASE A — DESCUBRIMIENTO VERIFICADO (solo lectura; presupuesto objetivo ≤35 t
 FASE B — VALIDACIÓN CRUZADA
   B1. Contrastar lo documentado en AGENTS.md contra la realidad observada: marcar
       discrepancias como [DESVIACIÓN] (ej. symlink roto, script ausente, cron inactivo).
-      Referencias a CT108/CT104/CT112/CT113: tratarlas como LEGADO (purgados según
+      Referencias a <CT_CRITICAL>/CT104/CT112/CT113: tratarlas como LEGADO (purgados según
       documentación el 2026-08-20) y re-verificar su estado actual; no asumir ni
       actividad ni inactividad.
   B2. Clasificar cada afirmación con una etiqueta de evidencia:
@@ -171,7 +171,7 @@ FASE B — VALIDACIÓN CRUZADA
         (comportamiento estándar basado en la documentación) y por qué.
   B3. Detectar zonas grises peligrosas para una IA externa: cosas que la IA podría
       hacer mal si no lo sabe (ej. "cwd / de FTP = docroot"; "referencias a
-      CT108/104/112/113 = legado, re-verificar"; "no volcar .env").
+      <CT_CRITICAL>/104/112/113 = legado, re-verificar"; "no volcar .env").
 
 FASE B.5 — MATRIZ DE CAPACIDADES REALES
   Construir una matriz de capacidades para cada skill, agente, script, workflow,
@@ -216,7 +216,7 @@ FASE C — REDACCIÓN DEL HANDOFF (doble salida, SOLO EN CHAT)
       Después del frontmatter, esta estructura EXACTA:
       1. Identidad del entorno (máquina, usuario, fecha de levantamiento)
       2. Hardware y SO (tabla con specs verificadas)
-      3. Red y topología (diagrama Mermaid: HP15 ↔ CT106 ↔ CT114 ↔ internet/hosting)
+      3. Red y topología (diagrama Mermaid: $PRIMARY_HOST ↔ <CT_VAULT> ↔ <CT_QA> ↔ internet/hosting)
       4. Infraestructura Proxmox (tabla de contenedores: rol, IP, servicios, estado)
       5. Workspace: dominios canónicos + árbol anotado (qué vive dónde y para qué)
       6. Clientes/proyectos activos (nombre, versión vigente de suite, estado)

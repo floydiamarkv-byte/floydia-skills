@@ -22,21 +22,21 @@ Al invocar `/f-clientes`, `/clientes` o solicitar trabajar con un cliente, el ag
 
 Selecciona el cliente o acción respondiendo con el **número** correspondiente:
 
-1️⃣ 🌳 **Evergreen 3.0**
+1️⃣ 🌳 **client-example 3.0**
    ↳ E-commerce orgánico, WooCommerce, WordPress Bluehost
-   ↳ Ruta: `CLIENTES/EVERGREEN_3.0/`
+   ↳ Ruta: `CLIENTES/client-example/`
 
-2️⃣ ⚡ **WattSaver**
+2️⃣ ⚡ **client-example**
    ↳ Producto IoT de ahorro energético, e-commerce
-   ↳ Ruta: `CLIENTES/WATTSAVER/`
+   ↳ Ruta: `CLIENTES/client-example/`
 
 3️⃣ 🧶 **C_Crochet**
    ↳ Marca artesanal, catálogo de productos
    ↳ Ruta: `CLIENTES/C_CROCHET/`
 
-4️⃣ 🌿 **Kuamikiachi**
+4️⃣ 🌿 **client-example**
    ↳ ONG ambiental, sitio web comunitario
-   ↳ Ruta: `CLIENTES/KUAMIKIACHI/`
+   ↳ Ruta: `CLIENTES/client-example/`
 
 5️⃣ 🎨 **FloydIA (Marca Personal)**
    ↳ Portafolio, brandbook, herramientas y subtools

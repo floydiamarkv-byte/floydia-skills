@@ -8,7 +8,7 @@ license: MIT
 # Skill: FloydIA Smart Scraping Router & Servidor MCP (`f-scraper` v1.0)
 
 > **Extractor Unificado por Capas (Protocolo v28.2 / Harness v4.1)**
-> Cero sobrecarga de RAM en HP15 · Conexión remota a Proxmox CT114 (`ws://192.168.1.238:3000/playwright` y `:8191`)
+> Cero sobrecarga de RAM en $PRIMARY_HOST · Conexión remota a Proxmox <CT_QA> (`ws://$CT_QA_HOST:3000/playwright` y `:8191`)
 > Inferencia cognitiva a coste \$0.00 vía Micro-proxy NIM local (`:8088`).
 
 ---
@@ -18,13 +18,13 @@ license: MIT
 | Nivel / Necesidad | Herramienta Canónica | Nivel Riesgo | Cuándo Usar | Coste |
 |:--|:--|:--:|:--|:--|
 | **Nivel 0: Documentos** | `smart_scrape(url)` | **R0** | URLs o rutas locales a `.pdf`, `.docx`, `.xlsx`, `.pptx`, `.csv`, `.zip`. Convierte directo a Markdown con MarkItDown. | \$0.00 |
-| **Nivel 1: Vía Rápida** | `smart_scrape(url)` | **R0/R1** | 80% de consultas web (documentación, blogs, noticias). Crawl4AI en CT114 con poda heurística `fit_markdown` (ahorro ~65% tokens). | \$0.00 |
+| **Nivel 1: Vía Rápida** | `smart_scrape(url)` | **R0/R1** | 80% de consultas web (documentación, blogs, noticias). Crawl4AI en <CT_QA> con poda heurística `fit_markdown` (ahorro ~65% tokens). | \$0.00 |
 | **Nivel 1.5: Stealth Scrapling** | `scrapling extract fetch <url> <salida.md>` | **R1** | Sitios con Cloudflare Turnstile, interstitial o fingerprinting agresivo. Bypass nativo local sin levantar browser pesado. | \$0.00 |
-| **Nivel 2: Evasión Antibot** | `smart_scrape(url)` | **R1** | Traspaso automático si el Nivel 1 detecta bloqueo Cloudflare (403/503/Turnstile). Resuelto con FlareSolverr CT114. | \$0.00 |
-| **Nivel 2.5: Obscura CDP (CT114)** | `obscura --stealth fetch <url>` / CDP `:9222` | **R1** | Capturas de pantalla ultra-rápidas (85ms), PDF y CDP headless en CT114 consumiendo solo 5.1MB de RAM con token. | \$0.00 |
+| **Nivel 2: Evasión Antibot** | `smart_scrape(url)` | **R1** | Traspaso automático si el Nivel 1 detecta bloqueo Cloudflare (403/503/Turnstile). Resuelto con FlareSolverr <CT_QA>. | \$0.00 |
+| **Nivel 2.5: Obscura CDP (<CT_QA>)** | `obscura --stealth fetch <url>` / CDP `:9222` | **R1** | Capturas de pantalla ultra-rápidas (85ms), PDF y CDP headless en <CT_QA> consumiendo solo 5.1MB de RAM con token. | \$0.00 |
 | **Nivel 3: Datos Estructurados** | `extract_structured_data(url, schema_json, instruction)` | **R1** | Extracción de esquemas JSON estrictos (catálogos, precios, tablas) procesados por NIM local (`deepseek-ai/deepseek-v4.1-flash`, :8088). | \$0.00 |
 | **Nivel 3: Mapeo de Sitios** | `crawl_domain_map(start_url, max_pages)` | **R1** | Rastreo recursivo de sitios completos con Crawlee Python y control de concurrencia. | \$0.00 |
-| **Nivel 4: Navegación Interactiva** | `browser_autonomous_action(url, task_prompt, max_steps)` | **R2** | Sitios ultra-complejos que exigen interacción humana real (logins, formularios, clics, scroll infinito) vía Browser-use en CT114. | \$0.00 |
+| **Nivel 4: Navegación Interactiva** | `browser_autonomous_action(url, task_prompt, max_steps)` | **R2** | Sitios ultra-complejos que exigen interacción humana real (logins, formularios, clics, scroll infinito) vía Browser-use en <CT_QA>. | \$0.00 |
 | **Nivel Social $0.00: Redes** | `agent-reach <canal> <accion>` | **R0/R1** | X (Twitter), Reddit, YouTube (transcripciones/subtítulos) y GitHub sin pagar APIs oficiales. | \$0.00 |
 
 ---
@@ -74,7 +74,7 @@ floydia-scrape --url "https://example.com" --action map --max-pages 10
 # Nivel 1.5: Scrapling Stealth (Cloudflare Turnstile local sin API)
 scrapling extract fetch "https://sitio-protegido.com" /tmp/resultado.md
 
-# Nivel 2.5: Obscura Headless Browser (CT114 CDP puerto :9222, 5.1MB RAM)
+# Nivel 2.5: Obscura Headless Browser (<CT_QA> CDP puerto :9222, 5.1MB RAM)
 obscura --stealth fetch "https://sitio.com" --eval "document.title"
 
 # Nivel Social $0.00: Agent-Reach (X, Reddit, YouTube)
@@ -87,6 +87,6 @@ agent-reach read "https://x.com/usuario/status/123456"
 
 ## 🛡️ 3. Reglas Inmutables y Salvaguardas
 
-1. **HP45 Bloqueado (`#vetado`)**: NUNCA sincronizar ni ejecutar en `192.168.1.205`.
-2. **Cero Sobrecarga de RAM**: Todo navegador se ejecuta prioritariamente en CT114 (`ws://192.168.1.238:3000/playwright`). Fallback local pasivo a `/usr/bin/chromium` únicamente en caso de caída de CT114.
-3. **Caché SQLite**: Las consultas se persisten en `/home/tec/.local/share/floydia/scraper_cache.db` con TTL de 3600s para respuestas instantáneas (<15ms).
+1. **$SECONDARY_HOST Bloqueado (`#vetado`)**: NUNCA sincronizar ni ejecutar en `$SECONDARY_HOST_IP`.
+2. **Cero Sobrecarga de RAM**: Todo navegador se ejecuta prioritariamente en <CT_QA> (`ws://$CT_QA_HOST:3000/playwright`). Fallback local pasivo a `/usr/bin/chromium` únicamente en caso de caída de <CT_QA>.
+3. **Caché SQLite**: Las consultas se persisten en `$HOME/.local/share/floydia/scraper_cache.db` con TTL de 3600s para respuestas instantáneas (<15ms).

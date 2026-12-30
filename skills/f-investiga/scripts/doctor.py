@@ -25,7 +25,7 @@ SEGURIDAD
 
 USO
 ===
-    python3 doctor.py --workspace /home/tec/Dropbox/ANTIGRAVITY_PROJECTS
+    python3 doctor.py --workspace $WORKSPACE_ROOT
     python3 doctor.py --json-only
     python3 doctor.py --no-network
 """
@@ -169,8 +169,8 @@ def scan_env() -> list[dict]:
 
 def scan_infra() -> list[dict]:
     out = []
-    for label, host, port in [("CT114 Playwright", "192.168.1.238", 3000),
-                              ("CT114 FlareSolverr", "192.168.1.238", 8191)]:
+    for label, host, port in [("<CT_QA> Playwright", "$CT_QA_HOST", 3000),
+                              ("<CT_QA> FlareSolverr", "$CT_QA_HOST", 8191)]:
         ok = probe_tcp(host, port)
         out.append({"tipo": "infra", "nombre": label,
                     "estado": PROBADO if ok else FALLA,
@@ -434,7 +434,7 @@ def render_table(items: list[dict]) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Inventario de herramientas de investigacion")
-    ap.add_argument("--workspace", default="/home/tec/Dropbox/ANTIGRAVITY_PROJECTS")
+    ap.add_argument("--workspace", default=os.environ.get("WORKSPACE_ROOT", "."))
     ap.add_argument("--out", default=None, help="Ruta del inventory.json")
     ap.add_argument("--json-only", action="store_true")
     ap.add_argument("--no-network", action="store_true")

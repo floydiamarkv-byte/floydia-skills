@@ -2,7 +2,7 @@
 name: api-engine-availability-audit
 description: "Use when checking if routing-chain engines really serve."
 version: 1.0.2
-author: HermesHP15
+author: FloydIA
 license: MIT
 platforms: [linux, macos, windows]
 metadata:

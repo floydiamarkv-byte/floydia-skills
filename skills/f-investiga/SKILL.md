@@ -40,7 +40,7 @@ license: MIT
 ## 2. Contenido de cada modo
 
 ### 🕵️ INDAGACIÓN — `modes/indagacion.md`
-Cinco fases, menú interactivo, guardrails y token economics, consulta a NotebookLM (26+ cuadernos) y al vault de Obsidian (CT106), recursos en `references/` y plantillas en `templates/`.
+Cinco fases, menú interactivo, guardrails y token economics, consulta a NotebookLM (26+ cuadernos) y al vault de Obsidian (<CT_VAULT>), recursos en `references/` y plantillas en `templates/`.
 Scripts propios: `scripts/nlm_bridge.py`, `scripts/sources_manager.py`.
 
 ### 🐝 ENJAMBRE — `modes/enjambre.md`

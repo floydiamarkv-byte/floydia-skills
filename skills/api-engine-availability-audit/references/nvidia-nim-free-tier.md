@@ -57,7 +57,7 @@ el modelo correcto; la segunda, en el mismo minuto, baja a menos de 1 s.
 3. **`tool_calls` × 3**: función trivial + `tool_choice: auto`; contar
    `message.tool_calls`, nunca el texto. Un modelo sin herramientas sirve para texto y
    análisis, no como motor de arnés por rápido que sea.
-4. **Visión, dos canarios**: (a) PNG pequeño con un texto legible (`HP15-42`) para probar que
+4. **Visión, dos canarios**: (a) PNG pequeño con un texto legible (`$PRIMARY_HOST-42`) para probar que
    ve; (b) panel realista de varias filas con cifras distintas por fila y la pregunta «valor
    de las filas X, Y, Z». El segundo separa a los que **leen** de los que **adivinan**: en la
    misma tanda, un modelo pequeño y rápido acertó las tres cifras y uno grande y lento

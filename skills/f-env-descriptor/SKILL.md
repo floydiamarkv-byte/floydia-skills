@@ -48,7 +48,7 @@ entorno con ≥95% de eficacia desde su primer mensaje.</objective>
 
 <environment>
 - Workspace raíz:  (usuario SSOT: tec, UID <UID>)
-- SO anfitrión: Linux (HP15). Sincronización: CloudStorage + StorageSync (Vault Obsidian en Proxmox NODE_VAULT).
+- SO anfitrión: Linux ($PRIMARY_HOST). Sincronización: CloudStorage + StorageSync (Vault Obsidian en Proxmox NODE_VAULT).
 - Protocolo rector del workspace: AGENTS.md PROTOCOLO v27 (leerlo COMPLETO antes de mapear).
 - Orden de descubrimiento obligatorio (Zero Blind Grep):
   Nivel 0: graphify query/path → Nivel 1: activeContext/techContext/notes-next-session →
@@ -99,7 +99,7 @@ FASE A — DESCUBRIMIENTO VERIFICADO (solo lectura; presupuesto objetivo ≤35 t
   reportar qué áreas quedaron sin verificar y por qué. NO sacrificar precisión por
   cumplir artificialmente el límite.
   A1. Leer AGENTS.md completo + agents-core.md + agents-overlay.md. Extraer: topología
-      de infraestructura (HP15, NODE_VAULT, NODE_HYBRID, IPs, puertos, servicios), dominios
+      de infraestructura ($PRIMARY_HOST, NODE_VAULT, NODE_HYBRID, IPs, puertos, servicios), dominios
       canónicos, protocolos (compuerta de memoria, negative cache, certificación,
       cascada de modelos, append-only).
   A2. Inventariar HARDWARE/OS: modelo de laptop, RAM, CPU, discos, distro, kernel,
@@ -217,7 +217,7 @@ FASE C — REDACCIÓN DEL HANDOFF (doble salida, SOLO EN CHAT)
       Después del frontmatter, esta estructura EXACTA:
       1. Identidad del entorno (máquina, usuario, fecha de levantamiento)
       2. Hardware y SO (tabla con specs verificadas)
-      3. Red y topología (diagrama Mermaid: HP15 ↔ NODE_VAULT ↔ NODE_HYBRID ↔ internet/hosting)
+      3. Red y topología (diagrama Mermaid: $PRIMARY_HOST ↔ NODE_VAULT ↔ NODE_HYBRID ↔ internet/hosting)
       4. Infraestructura Proxmox (tabla de contenedores: rol, IP, servicios, estado)
       5. Workspace: dominios canónicos + árbol anotado (qué vive dónde y para qué)
       6. Clientes/proyectos activos (nombre, versión vigente de suite, estado)

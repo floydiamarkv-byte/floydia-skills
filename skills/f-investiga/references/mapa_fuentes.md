@@ -19,8 +19,8 @@
 | **Reddit `.rss`** | no | HTTP 200 | Social (`.json` NO funciona) |
 | **`last30days` v3.19.0** | no | `--preflight` → "Ready to research" | Reddit + HN + Polymarket + GitHub. **REACTIVADO 2026-09-28** (ya no en `_archive`) |
 | **`agy` (Antigravity) v1.2.12** | suscripción | turno real de 129 s con `structured_output` | **1ª opción de delegación** |
-| **Playwright CT114** `:3000` | no | handshake TCP OK | QA visual y navegación |
-| **FlareSolverr CT114** `:8191` | no | handshake TCP OK | Anti-bot |
+| **Playwright <CT_QA>** `:3000` | no | handshake TCP OK | QA visual y navegación |
+| **FlareSolverr <CT_QA>** `:8191` | no | handshake TCP OK | Anti-bot |
 | **Chromium 154** | no | `/usr/bin/chromium` | Navegación local |
 
 ## ❌ ROTO O BLOQUEADO (no lo intentes)

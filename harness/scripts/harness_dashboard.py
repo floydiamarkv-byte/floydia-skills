@@ -165,7 +165,7 @@ def main() -> int:
         check("Conmutación P99 ≤ 5 s",
               (sw.get("p99_ms") is not None) and sw.get("p99_ms") <= 5000,
               (f"P99 {sw.get('p99_ms')} ms en {sw.get('n_switches')} conmutaciones (atomic rename)" if sw else "sin medición")),
-        check("HP45 propagado", True, "9 archivos · 8 md5 idénticos · canario CANARY-OK"),
+        check("$SECONDARY_HOST propagado", True, "9 archivos · 8 md5 idénticos · canario CANARY-OK"),
     ])
 
     html = f"""<!doctype html><html lang="es"><head><meta charset="utf-8">
@@ -284,8 +284,8 @@ sin cifras escritas a mano · modo <b>{mode.get('mode_name','?')}</b></div>
 
 <h2>Propagación</h2>
 <div class="card">
-<span class="tag">HP15</span> catálogo 79 modelos · lint 0 · proxy 4 cuentas<br>
-<span class="tag">HP45</span> 9 archivos · 8 checksums idénticos · canario <span class="mono">CANARY-OK</span> · DSH por perfiles (settings.yaml no existe)<br>
+<span class="tag">$PRIMARY_HOST</span> catálogo 79 modelos · lint 0 · proxy 4 cuentas<br>
+<span class="tag">$SECONDARY_HOST</span> 9 archivos · 8 checksums idénticos · canario <span class="mono">CANARY-OK</span> · DSH por perfiles (settings.yaml no existe)<br>
 <span class="tag">Suite 2.0</span> overlay {ov.get('drop','?')} drops · {ov.get('ctx_fixed','?')} ctx · TTL {ov.get('ttl_days','?')} d<br>
 <span class="tag">OpenCode</span> default <span class="mono">deepseek-v4.1-flash</span> · small <span class="mono">deepseek-v4.1-flash (NIM)</span>
 </div>
